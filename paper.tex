@@ -43,7 +43,7 @@
 \author{Akram Younso}
 \email{AkramYounso@protonmail.com}
 \thanks{Project direction and correspondence: Akram Younso (\texttt{AkramYounso@protonmail.com}).}
-\date{December 1, 2026}
+\date{December 2, 2026}
 
 \begin{document}
 
@@ -127,7 +127,7 @@ By Theorem~\ref{thm:dabc} ($\theta = 5/3$), both estimates hold unconditionally 
 \end{corollary}
 
 \begin{remark}
-In Corollary~\ref{cor:transfer}(2), the minimum with Stewart--Yu's bound $\kappa_{\mathrm{SY}} R^{1/3}(\log R)^3$ cannot be omitted: along triples $(a,b,c) = (u, w, 2v)$ formed from the last three primes of a five-term prime arithmetic progression ($u+w=2v$, $w < 2u$, existing arbitrarily far out by Green--Tao), one has $q = u \asymp R^{1/3}$, so $q\exp(C\sqrt{\log R\log\log R})$ exceeds $R^{1/3}(\log R)^3$ by an unbounded factor. The $q$-estimate wins precisely when $q$ is small relative to $R^{1/3}(\log R)^3 \exp(-(\sqrt{10/3}+\varepsilon)\sqrt{\log R\log\log R})$.
+In Corollary~\ref{cor:transfer}(2), the minimum with Stewart--Yu's bound $\kappa_{\mathrm{SY}} R^{1/3}(\log R)^3$ improves the displayed upper bound for some triples: along triples $(a,b,c) = (u, w, 2v)$ formed from the last three primes of a five-term prime arithmetic progression ($u+w=2v$, $w < 2u$, existing arbitrarily far out by Green--Tao), one has $q = u \asymp R^{1/3}$, so $q\exp(C\sqrt{\log R\log\log R})$ exceeds $R^{1/3}(\log R)^3$ by an unbounded factor. The $q$-estimate wins precisely when $q$ is small relative to $R^{1/3}(\log R)^3 \exp(-(\sqrt{10/3}+\varepsilon)\sqrt{\log R\log\log R})$.
 \end{remark}
 
 \section{Complete-Orbit CM Averaging and Proof of Theorem~\ref{thm:5-12}}
@@ -461,7 +461,7 @@ Let $\mathcal{C}$ be the $\QQ$-isogeny class of $E = E_{a,b,c}$ ($(a,b,c) \neq (
 \beta_{\mathrm{FH}}(2) := 11, \qquad \beta_{\mathrm{FH}}(3) := 7, \qquad \beta_{\mathrm{FH}}(\ell) := 1 \quad (\forall\,\ell \ge 5).
 \]
 Consequently, in~\cite[Lemma~6.14]{Pas24a}, $i_p(D,M) \mid 2^{10}\cdot 3^6$ for every admissible $N = DM$ and every $p \parallel M$.
-\item The Manin constant $c_f$ of the optimal quotient $A_{1,N} \in \mathcal{C}$ satisfies $c_f \le \mathcal{M}_{\mathrm{eff}}$ for an effectively computable absolute constant $\mathcal{M}_{\mathrm{eff}} > 0$.
+\item The Manin constant $c_f$ of the optimal quotient $A_{1,N} \in \mathcal{C}$ satisfies $|c_f| \le 2^{3175}$.
 \end{enumerate}
 \end{lemma}
 
@@ -476,7 +476,43 @@ Now treat each prime $\ell$ via the Chebotarev density theorem:
 \end{itemize}
 Since $i_p(D,M) \mid (r + 1 - a_r(A_{D,M}))$ for all $r \nmid N$ (\cite[Lemma~6.14]{Pas24a}), this proves $i_p(D,M) \mid 2^{10}\cdot 3^6$.
 
-For~(2), since $E$ is semistable away from $S = \{2\}$, $v_p(c_f) = 0$ for all odd $p$ (\cite[\S10.1]{Pas24a}). For $p = 2$, $2 \le n = v_2(N) \le 8$, and auxiliary prime $\ell = 5$ in~\cite[Theorems~10.1 and~10.3]{Pas24a}, the comparison bound~\cite[Theorem~10.4]{Pas24a} depends only on the finite set of tuples $(2, n, 5)$ ($2 \le n \le 8$), and the sole appeal to Faltings's theorem occurs in~\cite[Lemma~10.5]{Pas24a} via~\cite[Lemma~6.7]{Pas24a} to bound $e$ whenever $a_r(A_{1,N}) \equiv r + 1 \pmod{2^e}$ for all $r \nmid 10N$. Substituting~(1) at $\ell = 2$ (which provides infinitely many primes $r \nmid 2N$, hence infinitely many $r \nmid 10N$) gives $e \le 10$ effectively, yielding an effectively computable absolute bound $c_f \le \mathcal{M}_{\mathrm{eff}}$.
+For (2), put $n=v_2(N)$ and $m=N/2^n$. The integer $m$ is odd and squarefree. At every odd prime the optimal curve is semistable, so its Manin constant is a unit there by~\cite[\S10.1]{Pas24a}. If $n\le1$, the curve is semistable everywhere and $|c_f|=1$ by~\cite[Theorem~1.2]{Ces18}. If $m$ has no prime divisor at least $5$, then $m\in\{1,3\}$ and $N\le768$; Cremona's finite-conductor theorem~\cite[Theorem~2.6]{ARS06} gives $|c_f|=1$. Hence assume $2\le n\le8$ and choose a prime $\ell\ge5$ dividing $m$.
+
+\smallskip\noindent\emph{The two lattices of differentials.}
+Use the mixed-level curve $X$ for $\Gamma_0(N)\cap\Gamma_1(\ell)$, with its proper regular model over $\ZZ_{(2)}$ and relative dualizing sheaf $\omega$, as in~\cite[\S10.2]{Pas24a}. Let $X^\infty$ be the open obtained by deleting the special-fibre components away from the cusp $\infty$. Write $b$ for the least exponent such that
+\[
+  2^b H^0(X^\infty,\omega)\subseteq H^0(X,\omega).
+\]
+We give a uniform bound using vertical divisors, following the intersection method of Conrad~\cite[Appendix~B]{BDPC}. Work over a strictly henselian unramified base at $2$ with algebraically closed residue field (equivalently one may pass to the completed maximal unramified extension). Regularity of a rational section descends under this faithfully flat extension. Put
+\[
+ d=[\SL_2(\ZZ):\Gamma_0(m)\cap\Gamma_1(\ell)],\qquad h=3\cdot2^{n-1}.
+\]
+The index after imposing $\Gamma_0(2^n)$ is $dh$ by the Chinese remainder theorem. The classical genus formula gives $2g(X_{\QQ})-2\le dh/6$ (using the $\SL_2$ index as an upper bound for the projective index).
+
+Write the special fibre as $F=\sum_i\mu_i C_i$. For distinct geometric components,
+\[
+                         C_i\cdot C_j\ \ge\ d/24.
+\]
+Here are the level details. The tame curve of level $\Gamma_0(m)\cap\Gamma_1(\ell)$ has smooth geometrically connected reduction at $2$. Over its ordinary locus the branches of the cyclic $2^n$-isogeny correspondence are indexed by connected-part order $2^i$, $0\le i\le n$: on an ordinary elliptic curve over an algebraically closed field there is a unique subgroup of each of these types. Thus each ordinary type has one geometric component over the tame base (its generic map may be purely inseparable). At a supersingular point the branches of all these types pass through the same point by the local equation of Katz--Mazur, as recorded in~\cite[Theorem~B.3.1.3]{BDPC}. The same equation applies with the chosen tame structure since it deforms uniquely on the smooth elliptic locus. There are no components supported over cusps in the compactification (the forgetful map on coarse curves is finite). In characteristic $2$ the supersingular elliptic curve has automorphism group of order $24$. Its $d$ tame structures before quotienting by automorphisms therefore give at least $d/24$ distinct supersingular points. Each contributes local intersection multiplicity at least one.
+
+For $0\ne s\in H^0(X^\infty,\omega)$ write $\operatorname{div}(s)=H+\sum_i v_i C_i$, where $H$ is effective and horizontal, and put $t_i=v_i/\mu_i$. Then $H\cdot F=2g-2$ and $t_\infty\ge0$. Since $F\cdot C_i=0$ we have
+\[
+ H\cdot C_i-\deg(\omega|_{C_i})
+        =\sum_{j\ne i}\mu_j(t_i-t_j)(C_j\cdot C_i).
+\]
+Adjunction on the regular surface gives $\deg(\omega|_{C_i})=2p_a(C_i)-2-C_i^2\ge-2$, since $C_i^2\le0$. Choose $i$ with maximal $t_i$ and $j$ with minimal $t_j$. If the extrema differ, all terms on the right are nonnegative and their sum is at least $(t_i-t_j)d/24$. On the left $H\cdot C_i\le H\cdot F=2g-2$. Consequently
+\[
+       \max t_i-\min t_i\le (2g-2+2)\,24/d
+                       \le 4h+48/d\le 1584 .
+\]
+This also holds for equal extrema. Thus every $v_i+1584\mu_i$ is nonnegative. The valuative criterion for regularity of a section of a line bundle on a normal scheme gives $b\le1584$.
+
+\smallskip\noindent\emph{The isogeny factor.}
+As $\ell\mid m$, the inequality at the end of~\cite[\S10.5]{Pas24a} gives $v_2(c_f)\le 2b+v_2(\deg\pi)$, where $\pi:C\to A_{1,N}$ is the isogeny between the mixed-level optimal elliptic quotient and the original optimal quotient. We need a bound independent of $\ell$. On geometric generic fibres the forgetful cover $\alpha:X\to X_0(N)$ chooses a generator of the order-$\ell$ subgroup up to sign. It is a connected cyclic Galois cover with diamond group a quotient of $(\ZZ/\ell\ZZ)^\times$. The kernel of $\alpha^*$ on geometric Jacobians embeds in the character group of this cyclic group: for a line bundle with trivial pullback a trivialization transforms by a character, and an invariant trivialization descends (equivalently an invariant trivializing rational function lies in the downstairs function field). Thus this kernel is cyclic, including when the cover ramifies. Dualizing the diagram of optimal quotients in~\cite[\S10.5]{Pas24a} embeds $\ker(\pi^\vee)$ in $\ker(\alpha^*)$. Hence $\pi^\vee$ is a rational cyclic isogeny, of degree at most $163$ by~\cite{Maz78,Ken82}. It follows that $v_2(\deg\pi)\le7$ and
+\[
+                              |c_f|\le 2^{3175}.
+\]
+The exponent is deliberately coarse. It bounds every member of the family needed in (2) at the optimal quotient, independently of the odd part of the conductor.
 \end{proof}
 
 \begin{lemma}[Effective Zero-Faltings Component-Group Cokernel Bound]\label{lem:coker}
@@ -548,7 +584,7 @@ so $\log\denom(\gamma_{D,M,E}) \le (\log K_{\mathrm{FH}})\,\omega(D) = O(\log N 
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:dabc}]
-Fix $\varepsilon > 0$ and put $\nu(\varepsilon) := \lceil 7 + 16/\varepsilon \rceil$. If $\omega(abc) \le \nu(\varepsilon)$, Pasten's~\cite[Proposition~15.1]{Pas24a} (effective via Yu~\cite{Yu07}) already yields $d(abc) \le K_{\mathrm{eff},1}(\varepsilon)\, R^{1+\varepsilon}$. Assume therefore $\omega(abc) > \nu(\varepsilon)$ (in particular $(a,b,c) \neq (1,1,2)$). By Stewart--Yu~\cite{SY01} (effective, cf.~\cite[Lemma~15.2]{Pas24a}), $v_2(abc) \le K_{\mathrm{eff},2}(\varepsilon)\, R^{\varepsilon/8}$.
+It suffices to treat $0<\varepsilon\le1$, since $R\ge2$. Put $\nu(\varepsilon) := \lceil 7 + 16/\varepsilon \rceil$. If $\omega(abc) \le \nu(\varepsilon)$, Pasten's~\cite[Proposition~15.1]{Pas24a} (effective via Yu~\cite{Yu07}) already yields $d(abc) \le K_{\mathrm{eff},1}(\varepsilon)\, R^{1+\varepsilon}$. For $N<N_0(\varepsilon/16)$ the number of distinct primes dividing $abc$ is also effectively bounded, since all its odd prime factors divide $N$. The same proposition, with its parameter reduced if necessary, covers these conductors. Assume therefore $N\ge N_0(\varepsilon/16)$ and $\omega(abc) > \nu(\varepsilon)$ (in particular $(a,b,c) \neq (1,1,2)$). By Stewart--Yu~\cite{SY01} (effective, cf.~\cite[Lemma~15.2]{Pas24a}), $v_2(abc) \le K_{\mathrm{eff},2}(\varepsilon)\, R^{\varepsilon/8}$.
 
 For any admissible factorization $N = DM$ with $D$ odd and either $M_{\mathrm{odd}} = 1$ or $\omega(M_{\mathrm{odd}}) \ge 2$, we have $M_{\mathrm{sq}} = 2^{\lfloor r/2 \rfloor} \le 16$ and $v_p(\Delta_E) = 2v_p(abc)$ for every $p \mid D$. Substituting Murty's effective $2\log\|f\|_{U_0^1(N),2} \le \log N + O(\log\log N)$~\cite{Mur99}, Theorem~\ref{thm:1-3} at $\varepsilon/16$, and Lemmas~\ref{lem:image-manin}--\ref{lem:coker} into~\eqref{eq:rt} gives effectively
 \[
@@ -602,10 +638,19 @@ Two lightweight helper supplements accompany this draft:
 \begin{enumerate}
 \item \textbf{Lean~4.36.0 algebraic helpers} (\texttt{lean/AlgebraicHelpers.lean}): 7 standalone kernel-verified identities (zero dependencies, zero warnings, zero \texttt{sorry}) checking the $3$D Frobenius commutator cross-product identity, Eichler-order commutator divisibility $p^a \mid \det([b_1, b_2])$, the dual-sign matrix witnesses $\pm\gamma$ in Lemma~\ref{lem:image-manin}, and the mod-$16$/mod-$8$/quartic-reduction identities in Lemma~\ref{lem:coker}. \emph{Scope caveat:} these are algebraic helper lemmas only; they do not formalize the analytic, hyperbolic-geometric, or Shimura-curve arguments of Sections~2--5.
 \item \textbf{Computational helper suite} (\texttt{verify/verify\_helpers.py}): pure-stdlib Python checks covering $28$ numerical elliptic/hyperbolic Frobenius norm checks computed directly from $2\times 2$ matrices, $109{,}375$ exact integer matrix commutator checks $p^a \mid \det(b_1 b_2 - b_2 b_1)$, right-coset invariance vs.\ left-coset failure with full finite-set quotient enumeration between $\SL_2(\ZZ/p^a\ZZ)/\Gamma_0(p^a)$ and $\PP^1(\ZZ/p^a\ZZ)$, all $497{,}204$ exhaustive primitive local Eichler root counts $e_p(\gamma; p^a) \le 4 p^{c_p} p^{\lfloor a/2 \rfloor}$ across the listed prime powers (including full modulo-$25$ coverage and the $p=2$ zero-root case $u^2+uv+v^2$), representative rational parameter/exponent checks for Lemma~\ref{lem:montgomery}, Lemma~\ref{lem:thin-area} (joint bound $4^{\omega(M)}D^{\alpha/3} \ll_\alpha N^{\alpha/2}$ and $\alpha = 6e/7$), Theorems~\ref{thm:5-12}--\ref{thm:dabc} ($\varepsilon_{\mathrm{geom}} = \eta/4$), and explicit $K_{\mathrm{FH}}$ arithmetic, direct Tate Weierstrass discriminant and $p$-adic valuation checks for the odd-$D$ family $(3,32t,32t+3)$ and the Elkies--Goel triple ($271^3 + 2^3\cdot 3^5\cdot 73^3 = 919^3$), plus direct matrix checks for $\pm\gamma$ and algebraic $\beta^*$-optimality.
-\item \textbf{AI provenance \& correspondence:} Akram Younso (\href{mailto:AkramYounso@protonmail.com}{\texttt{AkramYounso@protonmail.com}}) led project direction, problem selection, and adversarial-review orchestration. Substantive mathematical contributions---including the complete-orbit CM averaging architecture, the trace-zero Eichler commutator and lattice-count mechanism, the uniform thin-locus orbital lifting and log-trimmed Jensen excision, the zero-Faltings $\ell \in \{2,3\}$ and quartic Fermat descent arguments, and the $\sqrt{2\theta}$ threshold optimization---as well as manuscript drafting and Lean/Python helper code were developed collaboratively using frontier AI models (Gemini models via Google Antigravity), with multiple rounds of independent adversarial mathematical and code auditing by frontier models from OpenAI prior to release. \emph{Status caveat:} the analytic and Shimura-curve proofs in Sections~2--5 are presented as a candidate research manuscript awaiting independent human refereeing; only the seven algebraic helper identities in \texttt{lean/\allowbreak AlgebraicHelpers.lean} are formally kernel-checked.
+\item \textbf{AI provenance \& correspondence:} Akram Younso (\href{mailto:AkramYounso@protonmail.com}{\texttt{AkramYounso@protonmail.com}}) led project direction, problem selection, and adversarial-review orchestration. Substantive mathematical contributions---including the complete-orbit CM averaging architecture, the trace-zero Eichler commutator and lattice-count mechanism, the uniform thin-locus orbital lifting and log-trimmed Jensen excision, the zero-Faltings $\ell \in \{2,3\}$ and quartic Fermat descent arguments, and the $\sqrt{2\theta}$ threshold optimization---as well as manuscript drafting and Lean/Python helper code were developed collaboratively using frontier AI models (Gemini models via Google Antigravity), with subsequent mathematical and code review by OpenAI models. The December 2 revision uses an OpenAI-assisted argument with vertical divisors and a cyclic isogeny to obtain the numerical bound in Lemma~\ref{lem:image-manin}(2). \emph{Status caveat:} the analytic and Shimura-curve proofs in Sections~2--5 are presented as a candidate research manuscript awaiting independent human refereeing; only the seven algebraic helper identities in \texttt{lean/\allowbreak AlgebraicHelpers.lean} are formally kernel-checked.
 \end{enumerate}
 
 \begin{thebibliography}{RSZB22}
+
+\bibitem[ARS06]{ARS06}
+A.~Agashe, K.~Ribet, and W.~A.~Stein, \emph{The Manin constant}, Pure Appl. Math. Q. \textbf{2} (2006), 617--636, with an appendix by J.~E.~Cremona.
+
+\bibitem[BDPC]{BDPC}
+B.~Conrad, \emph{Integrality of modular forms via intersection theory}, Appendix~B to M.~Bertolini, H.~Darmon, and K.~Prasanna, \emph{$p$-adic $L$-functions and the coniveau filtration on Chow groups}, doi:10.1515/crelle-2014-0150.
+
+\bibitem[Ces18]{Ces18}
+K.~\v{C}esnavi\v{c}ius, \emph{The Manin constant in the semistable case}, arXiv:1703.02951, Theorem~1.2.
 
 \bibitem[DM97]{DM97}
 H.~Darmon and L.~Merel, \emph{Winding quotients and some variants of Fermat's Last Theorem}, J. Reine Angew. Math. \textbf{490} (1997), 81--100.

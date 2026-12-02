@@ -1,6 +1,12 @@
-# Audit of the December 1 manuscript
+# Audit and revision history
 
 This source-level review concerns the [original snapshot](https://github.com/Aky-lab/abc-papers-hub/tree/c538fbf5e6ece1dc50afbeb31adf084d5f46ce9c/drafts/effective-shimura-divisor-abc). The main mathematical claims remain open for independent review.
+
+## December 2 revision
+
+Lemma 4.1(2) now supplies a numerical bound for the optimal quotient. The proof treats squarefree conductors and small conductors supported on 2 and 3 first. It then adds a generator at a prime already dividing the odd level. It estimates the spread of normalized vertical orders of a differential using the special-fibre intersection numbers and the genus formula. Both estimates carry the same tame level index, giving an exponent of 1584 independent of that level. The forgetful cover has cyclic diamond group, so the induced rational isogeny has cyclic kernel and its degree contributes at most 7 to the 2-adic valuation. Pasten's newform-case inequality then gives 3175. These geometric steps are mathematical arguments in the revised manuscript. The supplied Lean and Python files cover the original helper results.
+
+The revision also clarifies the role of the minimum in Remark 1.6 and handles bounded conductors and large epsilon explicitly in Theorem 1.3. The findings below refer to the December 1 version. The revised argument awaits independent review.
 
 ## The effective constant in Theorem 1.3
 

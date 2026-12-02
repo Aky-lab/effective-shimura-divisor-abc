@@ -1,6 +1,6 @@
 # Draft Paper 1: Effective Shimura-Curve Integrality Bounds and an Effective $R^{5/3+\varepsilon}$ Divisor-Product Estimate for $abc$-Triples
 
-**Audit finding (December 2, 2026).** The effective Manin-constant bound used in Theorem 1.3 needs further justification. [Read the audit](AUDIT.md).
+**December 2 revision.** Lemma 4.1(2) now derives the uniform bound $|c_f|\le 2^{3175}$ for the optimal quotient in the Frey isogeny class. See the [audit and revision history](AUDIT.md).
 
 **Status:** Candidate research manuscript subjected to multiple rounds of adversarial AI-assisted mathematical and computational review. The principal theorems remain unverified by independent human referees. Prepared for public release for mathematical scrutiny and reproducibility.  
 **Project direction & correspondence:** Akram Younso · [AkramYounso@protonmail.com](mailto:AkramYounso@protonmail.com)
