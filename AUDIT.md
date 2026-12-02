@@ -2,6 +2,10 @@
 
 This source-level review concerns the [original snapshot](https://github.com/Aky-lab/abc-papers-hub/tree/c538fbf5e6ece1dc50afbeb31adf084d5f46ce9c/drafts/effective-shimura-divisor-abc). The main mathematical claims remain open for independent review.
 
+## Release v1.0.1 helper audit
+
+The example in Python suite 4 previously sampled five odd primes for a statement about every odd prime. The revised check computes the gcd of the component orders exactly. Suite 3 checks the new exponent 3175 and certifies integer logarithms by consecutive powers. Optimized Python now exits before running the assertion-based suites. A source review of the seven Lean statements found no correction necessary to the identities. Their scope is local algebra.
+
 ## December 2 revision
 
 Lemma 4.1(2) now supplies a numerical bound for the optimal quotient. The proof treats squarefree conductors and small conductors supported on 2 and 3 first. It then adds a generator at a prime already dividing the odd level. It estimates the spread of normalized vertical orders of a differential using the special-fibre intersection numbers and the genus formula. Both estimates carry the same tame level index, giving an exponent of 1584 independent of that level. The forgetful cover has cyclic diamond group, so the induced rational isogeny has cyclic kernel and its degree contributes at most 7 to the 2-adic valuation. Pasten's newform-case inequality then gives 3175. These geometric steps are mathematical arguments in the revised manuscript. The supplied Lean and Python files cover the original helper results.

@@ -355,9 +355,15 @@ def test_3_exact_exponent_and_parameter_audit():
         for p_odd in odd_primes:
             assert vp(delta_min, p_odd) == 2 * vp(abc_ex, p_odd)
 
-    # Lemma 4.2(3) explicit K_FH exponent audit
-    for ell, i_fh in ((2, 10), (3, 6), (5, 0), (163, 0), (167, 0)):
-        h_isog = int(math.log(163) // math.log(ell)) if ell <= 163 else 0
+    # Arithmetic in the uniform Manin-constant bound of Lemma 4.1(2).
+    lattice_bound = max(4 * (3 * 2 ** (n - 1)) + 48 for n in range(2, 9))
+    assert lattice_bound == 1584
+    assert 2 ** 7 <= 163 < 2 ** 8
+    assert 2 * lattice_bound + 7 == 3175
+
+    # Lemma 4.2(3): certify the integer logarithm by its defining inequalities.
+    for ell, i_fh, h_isog in ((2, 10, 7), (3, 6, 4), (5, 0, 3), (163, 0, 1), (167, 0, 0)):
+        assert ell ** h_isog <= 163 < ell ** (h_isog + 1)
         c_bound = 2 if ell == 2 else 0
         j_fh = c_bound + 3 * h_isog + 2 * i_fh
         step_exp = Fraction(1, 2) * (2 * h_isog + 2 * i_fh + 2 * j_fh)
@@ -408,8 +414,8 @@ def test_4_elkies_goel_quantifier_and_rszb_witness():
     # Confirm NO single odd r avoids all odd primes simultaneously:
     assert all(any(val % ell == 0 for ell in (3, 5)) for val in odd_c.values())
     # Confirm FOR EVERY odd prime l, THERE EXISTS r_l with l \nmid c_{r_l}(E):
-    for ell in (3, 5, 7, 11, 13):
-        assert any(val % ell != 0 for val in odd_c.values())
+    # An odd prime fails precisely when it divides the gcd of all component orders.
+    assert math.gcd(*odd_c.values()) == 2
     # Confirm THERE EXISTS r_2 with v_2(c_{r_2}(E)) <= 2:
     assert any(val % 8 != 0 for val in odd_c.values())
 
@@ -433,6 +439,8 @@ def test_4_elkies_goel_quantifier_and_rszb_witness():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O so that verification assertions are enabled.")
     test_1_hyperbolic_norms_and_commutator()
     test_2_local_eichler_root_count()
     test_3_exact_exponent_and_parameter_audit()
