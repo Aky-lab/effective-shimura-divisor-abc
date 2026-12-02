@@ -22,3 +22,11 @@
 lean lean/AlgebraicHelpers.lean
 python verify/verify_helpers.py
 ```
+
+## Invitation to researchers
+
+I invite researchers interested in AI-assisted mathematical discovery to start with Theorem 1.3. For coprime positive integers $a+b=c$, it bounds the number of divisors of $abc$ in terms of the product of its distinct prime factors. To see where the exponent $5/3$ comes from, follow the Shimura-curve estimates in Theorems 1.1 and 1.2 into the proof of Theorem 1.3. The [manuscript and source archive](https://github.com/Aky-lab/effective-shimura-divisor-abc/releases/tag/v1.0.1) give a fixed version to cite or review.
+
+I am seeking frontier-model access and compute credits to continue this independent programme. One concrete use would be to build on the seven [Lean helper lemmas](lean/AlgebraicHelpers.lean) by formalizing the exponent calculations that turn the Shimura-curve estimates into the divisor bound. This would let readers check that deduction in Lean and see exactly which geometric estimates it assumes.
+
+Akram Younso · [Project contact](mailto:AkramYounso@protonmail.com)
