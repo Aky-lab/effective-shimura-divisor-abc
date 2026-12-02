@@ -1,0 +1,675 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[margin=1.04in]{geometry}
+\pagestyle{plain}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\trd}{trd}
+\DeclareMathOperator{\nrd}{nrd}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\denom}{denom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Qcal}{\mathcal{Q}}
+\newcommand{\Scal}{\mathcal{S}}
+
+\title[Effective Shimura-Curve Integrality and $R^{5/3+\varepsilon}$ Divisor-$abc$]{Effective Shimura-Curve Integrality Bounds and an Effective $R^{5/3+\varepsilon}$ Divisor-Product Estimate for $abc$-Triples}
+\author{Akram Younso}
+\email{AkramYounso@protonmail.com}
+\thanks{Project direction and correspondence: Akram Younso (\texttt{AkramYounso@protonmail.com}).}
+\date{December 1, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Pasten (\emph{J.\ Number Theory} \textbf{254}, 2024) established an integrality lower bound $-\log\|f\|_{U_0^D(M),2} \le (\frac{5}{6}+\varepsilon)\log N + \frac{1}{2}\log M$ for nonzero integral weight-$2$ modular forms on quaternionic Shimura curves $X_0^D(M)$ ($D>1$, $N=DM$), and deduced an ineffective polynomial divisor-product bound $d(abc) \le K_\varepsilon \rad(abc)^{8/3+\varepsilon}$ for coprime positive integers $a+b=c$ (with ineffectivity arising from Faltings's theorem in the control of component-group cokernels and congruence images).
+
+In this paper, we improve both the integrality exponent and the effectivity in two stages. First, by replacing Pasten's pointwise supremum step with a complete-orbit CM averaging theorem paired with geometry-of-numbers bounds for the rank-$3$ trace-zero Eichler lattice $\OO_0^D(M)^0$, we halve the integrality exponent directly to $\frac{5}{12}+\varepsilon$ (yielding an intermediate $R^{11/6+\varepsilon}$ divisor bound). Second, by controlling the thin locus where $\lambda_1\lambda_2$ is small via uniform weighted orbital counts (incorporating all quadratic overorders, orientations, and orbit--stabilizer geodesic lifts) and log-trimmed Jensen averaging, we sharpen the integrality exponent to its minimax floor $\frac{1}{3}+\varepsilon$ up to $\frac{1}{4}\log M_{\mathrm{sq}}$, where $M_{\mathrm{sq}} := \prod_{p^a \parallel M} p^{\lfloor a/2 \rfloor}$.
+
+Combining this $\frac{1}{3}$ integrality bound with a zero-Faltings control of Frey--Hellegouarch curves---using Rouse--Zureick-Brown (2015) at $\ell=2$, a two-case argument via Brauer--Nesbitt and Rouse--Sutherland--Zureick-Brown (2022) at $\ell=3$, Mazur--Kenku at $\ell \ge 5$, and elementary Fermat descent on $z^4 - y^4 = 2^k x^4$ and $x^4 + y^4 = 2 z^4$---we prove unconditionally and \emph{effectively} that
+\[
+d(abc) \;=\; \prod_{p \mid abc}\bigl(v_p(abc)+1\bigr) \;\le\; K_{\mathrm{eff}}(\varepsilon)\,\rad(abc)^{\frac{5}{3}+\varepsilon}.
+\]
+As a consequence, we obtain an optimized, threshold-effective transfer of Pasten's (\emph{Invent.\ Math.}\ \textbf{236}, 2024) subexponential $abc$ bounds with leading exponential constant $\sqrt{10/3}+\varepsilon$ (replacing $4/\sqrt{3}+\varepsilon$), taken in conjunction with Stewart--Yu's bound $\kappa R^{1/3}(\log R)^3$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Let $D > 1$ be a squarefree integer with an even number of prime factors, let $M \ge 1$ be coprime to $D$, and write $N = DM$ (an \emph{admissible factorization}). Let $U_0^D(M)$ be the standard Eichler compact open level subgroup of discriminant $D$ and level $M$, let $X_0^D(M)$ be the associated quaternionic Shimura curve over $\QQ$, and let $\Scal_2^D(M) \subseteq S_2^D(M)$ be the space of $\ZZ$-integral weight-$2$ modular forms for $U_0^D(M)$ endowed with the unnormalized Petersson norm $\|f\|_{U_0^D(M),2}$ exactly as in Pasten~\cite[\S8 and \S14.1]{Pas24a}.
+
+In~\cite[Theorem~14.1]{Pas24a}, Pasten proved that for every $\varepsilon > 0$ and $N \gg_\varepsilon 1$, every nonzero integral form $f \in \Scal_2^D(M)$ satisfies
+\begin{equation}\label{eq:pasten-5-6}
+-\log\|f\|_{U_0^D(M),2} \;\le\; \left(\frac{5}{6} + \varepsilon\right)\log N + \frac{1}{2}\log M.
+\end{equation}
+Combined with his refinement of the Ribet--Takahashi degree ratio, Murty's $L^2$ upper bound $\|f\|_{U_0^1(N),2}^2 \ll N\log N$, and Faltings's theorem (used via modular curves and Darmon--Granville to control component-group images and cokernels), Pasten deduced~\cite[Theorem~16.7]{Pas24a}: for coprime positive integers $a+b=c$,
+\begin{equation}\label{eq:pasten-8-3}
+d(abc) \;=\; \prod_{p \mid abc}\bigl(v_p(abc)+1\bigr) \;<\; K_\varepsilon\,\rad(abc)^{\frac{8}{3}+\varepsilon},
+\end{equation}
+with an ineffective constant $K_\varepsilon > 0$. In~\cite[Theorem~1.4]{Pas24b}, Pasten then combined~\eqref{eq:pasten-8-3} with Evertse--Gy\H{o}ry's linear forms in logarithms to establish subexponential bounds for $\log c$ in unbalanced triples ($a \le c^{1-\eta}$) and smooth-side triples (in terms of $q := \min\{\Pcal(a), \Pcal(b), \Pcal(c)\}$, where $\Pcal(m)$ denotes the largest prime factor of $m$, with $\Pcal(1):=1$).
+
+\subsection{Main Theorems}
+
+Our first result halves the integrality exponent in~\eqref{eq:pasten-5-6} from $\frac{5}{6}$ to $\frac{5}{12}$ directly via complete-orbit CM averaging and geometry of numbers in the trace-zero Eichler lattice $\OO_0^D(M)^0$, without any thin-locus excision.
+
+\begin{theorem}[Effective $5/12$ Integrality Bound via Complete-Orbit CM Averaging]\label{thm:5-12}
+For every $\varepsilon > 0$, there exists an effectively computable threshold $N_0(\varepsilon)$ such that for every admissible factorization $N = DM$ ($D > 1$) with $N \ge N_0(\varepsilon)$ and every nonzero integral form $f \in \Scal_2^D(M)$,
+\[
+-\log\|f\|_{U_0^D(M),2} \;\le\; \left(\frac{5}{12} + \varepsilon\right)\log N + \frac{1}{2}\log M.
+\]
+\end{theorem}
+
+Next, set $M_{\mathrm{sq}} := \prod_{p^a \parallel M} p^{\lfloor a/2 \rfloor}$ (note $M_{\mathrm{sq}} = 1$ whenever $M$ is squarefree, and $M_{\mathrm{sq}} \le 16$ for any conductor factorization of an elliptic curve semistable outside $\{2\}$). Excising the thin locus of $X_0^D(M)^{\mathrm{an}}$ where the first two successive minima of $\OO_0^D(M)^0$ satisfy $\lambda_1\lambda_2 < L$ lowers the integrality exponent to the minimax floor $\frac{1}{3}$ dictated by the zero-count threshold $x = N^{2/3+\delta}$.
+
+\begin{theorem}[Effective $1/3$ Integrality Bound via Thin-Locus Excision]\label{thm:1-3}
+For every $\varepsilon > 0$, there exists an effectively computable threshold $N_0(\varepsilon)$ such that for every admissible factorization $N = DM$ ($D > 1$) with $N \ge N_0(\varepsilon)$ and every nonzero integral form $f \in \Scal_2^D(M)$,
+\[
+-\log\|f\|_{U_0^D(M),2} \;\le\; \min\left(\frac{1}{3}\log N + \frac{1}{4}\log M_{\mathrm{sq}},\;\; \frac{5}{12}\log N\right) + \frac{1}{2}\log M + \varepsilon\log N.
+\]
+\end{theorem}
+
+Eliminating all appeals to Faltings's theorem and Siegel's theorem for Frey--Hellegouarch curves yields our main arithmetic theorem.
+
+\begin{theorem}[Effective $R^{5/3+\varepsilon}$ Divisor-Product Bound]\label{thm:dabc}
+For every $\varepsilon > 0$, there exists an effectively computable constant $K_{\mathrm{eff}}(\varepsilon) > 0$ (independent of Faltings's theorem and Siegel's theorem) such that for all coprime positive integers $a + b = c$,
+\[
+d(abc) \;=\; \prod_{p \mid abc}\bigl(v_p(abc) + 1\bigr) \;\le\; K_{\mathrm{eff}}(\varepsilon)\,\rad(abc)^{\frac{5}{3} + \varepsilon}.
+\]
+In particular, Theorem~\ref{thm:5-12} alone already yields the effective intermediate bound $d(abc) \le K_{\mathrm{eff}}(\varepsilon) R^{\frac{11}{6}+\varepsilon}$ (with $R = \rad(abc)$, breaking the quadratic exponent $2$), while Theorem~\ref{thm:1-3} lowers the exponent a full $-1$ below~\eqref{eq:pasten-8-3} to $\frac{5}{3}+\varepsilon$.
+\end{theorem}
+
+\begin{remark}\label{rem:dabc-not-abc}
+As in~\cite[Theorem~16.7]{Pas24a}, Theorem~\ref{thm:dabc} bounds the divisor product $d(abc)$, \emph{not} the integer $c$ itself as in the classical $abc$ conjecture.
+\end{remark}
+
+Finally, optimizing the generator-splitting threshold in Pasten's linear-forms-in-logarithms transfer~\cite{Pas24b} gives an explicit leading exponential constant $\sqrt{2\theta}+\varepsilon$ from any divisor-product exponent $\theta$.
+
+\begin{corollary}[Optimized Effective Divisor-to-Height Transfer]\label{cor:transfer}
+Suppose $\theta > 0$ has the property that for every $\varepsilon' > 0$ there exists $K_{\varepsilon'} > 0$ with $d(abc) \le K_{\varepsilon'} R^{\theta+\varepsilon'}$ for all coprime positive integers $a+b=c$ ($R := \rad(abc)$). Then for every $\varepsilon > 0$, there exists $R_0(\varepsilon) \ge 3$ (effectively computable whenever $K_{\varepsilon'}$ is effective) such that for all coprime positive integers $1 \le a < b < c$ with $R \ge R_0(\varepsilon)$:
+\begin{enumerate}
+\item For every $\eta \in (0, 1)$, if $a \le c^{1-\eta}$, then
+\[
+\log c \;\le\; \frac{1}{\eta}\cdot\exp\Bigl(\bigl(\sqrt{2\theta}+\varepsilon\bigr)\sqrt{\log R \cdot \log\log R}\Bigr).
+\]
+\item Writing $q := \min\{\Pcal(a), \Pcal(b), \Pcal(c)\}$ and combining with Stewart and Yu's effective bound $\log c \le \kappa_{\mathrm{SY}} R^{1/3}(\log R)^3$~\cite{SY01},
+\[
+\log c \;\le\; \min\left(\kappa_{\mathrm{SY}} R^{1/3}(\log R)^3,\;\; q\cdot\exp\Bigl(\bigl(\sqrt{2\theta}+\varepsilon\bigr)\sqrt{\log R \cdot \log\log R}\Bigr)\right).
+\]
+\end{enumerate}
+By Theorem~\ref{thm:dabc} ($\theta = 5/3$), both estimates hold unconditionally with effectively computable $R_0(\varepsilon)$ and $\sqrt{2\theta} = \sqrt{10/3} \approx 1.8257$ (improving the constant $4/\sqrt{3} \approx 2.3094$ arising from $\theta = 8/3$ by $20.9\%$).
+\end{corollary}
+
+\begin{remark}
+In Corollary~\ref{cor:transfer}(2), the minimum with Stewart--Yu's bound $\kappa_{\mathrm{SY}} R^{1/3}(\log R)^3$ cannot be omitted: along triples $(a,b,c) = (u, w, 2v)$ formed from the last three primes of a five-term prime arithmetic progression ($u+w=2v$, $w < 2u$, existing arbitrarily far out by Green--Tao), one has $q = u \asymp R^{1/3}$, so $q\exp(C\sqrt{\log R\log\log R})$ exceeds $R^{1/3}(\log R)^3$ by an unbounded factor. The $q$-estimate wins precisely when $q$ is small relative to $R^{1/3}(\log R)^3 \exp(-(\sqrt{10/3}+\varepsilon)\sqrt{\log R\log\log R})$.
+\end{remark}
+
+\section{Complete-Orbit CM Averaging and Proof of Theorem~\ref{thm:5-12}}
+
+\subsection{Self-Contained Effective Control of $\frac{L'}{L}(1,\chi_{-d})$}
+
+In~\cite[\S11]{Pas24a}, Pasten constructs the set $S_\theta(D, M, x)$ of squarefree $d \in (x, 2x]$ ($d \equiv 3 \pmod 4$) satisfying the $(D,M)$-Heegner hypothesis, $h(-d) > d^{1/2-\theta}$ (via Tatuzawa's explicit Siegel theorem~\cite{Tat51}, discarding at most one exception), and $|\frac{L'}{L}(1,\chi_{-d})| < \kappa\log\log d$ (quoting Lamzouri~\cite[Corollary~2.5]{Lam15}). To keep every implicit constant in our effectivity chain transparently effective without tracing constants through~\cite{Lam15}, we record a short direct replacement using Montgomery's zero-density theorem~\cite[Theorem~12.2]{Mon71}.
+
+\begin{lemma}\label{lem:montgomery}
+There exist effectively computable absolute constants $x_0, \kappa_1 > 0$ such that for all $x \ge x_0$, every fundamental discriminant $-d$ with $x < d \le 2x$ satisfies
+\[
+\left|\frac{L'}{L}(1,\chi_{-d})\right| \;\le\; 40\log\log d + \kappa_1
+\]
+outside an exceptional set $\mathcal{E}(x)$ of size $|\mathcal{E}(x)| \ll x^{2/7}(\log x)^{15} \ll x^{1/2}$ (with effective implied constants).
+\end{lemma}
+
+\begin{proof}
+Set $\sigma_0 := 19/20$ and $T := (\log 2x)^2$. Since $\sigma_0 \ge 4/5$, Montgomery's zero-density theorem~\cite[Theorem~12.2]{Mon71} gives effectively
+\[
+\sum_{d \le 2x}^* N(\sigma_0, T, \chi_{-d}) \;\ll\; \bigl((2x)^2 T\bigr)^{\frac{3(1-\sigma_0)}{2-\sigma_0}}(\log(2xT))^{14} \;\ll\; x^{2/7}(\log x)^{15},
+\]
+because $\frac{3(1-19/20)}{2-19/20} = \frac{1}{7}$. Let $\mathcal{E}(x)$ be the set of $d \in (x, 2x]$ such that $L(s,\chi_{-d})$ has a zero in $\{\Re(s) \ge \frac{19}{20},\; |\Im(s)| \le T\}$; then $|\mathcal{E}(x)| \ll x^{2/7}(\log x)^{15}$.
+
+For $d \in (x, 2x] \setminus \mathcal{E}(x)$, the P\'olya--Vinogradov convexity bound gives $\Re\log L(s,\chi_{-d}) = \log|L(s,\chi_{-d})| \ll \log d$ on $\{\Re(s) \ge \frac{19}{20},\; |\Im(s)| \le T\}$, where $\log L(s,\chi_{-d})$ denotes the analytic branch on this zero-free rectangle obtained by analytic continuation from the absolutely convergent Euler-product logarithm $\sum_{n=2}^\infty \frac{\Lambda(n)\chi_{-d}(n)}{n^s\log n}$ on $\Re(s) > 1$. Fix any $t \in [-T/2, T/2]$ and anchor at $s_0 := \frac{41}{40} + it$: by absolute convergence on $\Re(s) = \frac{41}{40}$, this analytic branch satisfies $|\log L(s_0,\chi_{-d})| \le \sum_{n=2}^\infty \frac{\Lambda(n)}{n^{41/40}\log n} = O(1)$ (an explicit absolute constant). The outer disc $D(s_0, \frac{3}{40})$ lies inside $\{\Re(s) \ge \frac{19}{20},\; |\Im(s)| \le T\}$ (for $x$ large enough that $\frac{T}{2} + \frac{3}{40} \le T$), so applying the Borel--Carath\'eodory theorem to $\log L(s,\chi_{-d})$ on the concentric discs $D(s_0, \frac{5}{80}) \subset D(s_0, \frac{3}{40})$ gives $|\log L(s,\chi_{-d})| \ll \log d$ uniformly on $D(s_0, \frac{5}{80})$. Applying Cauchy's integral formula on circles of radius $\frac{1}{80}$ around points in $D(s_0, \frac{4}{80})$ (note $\frac{41}{40} - \frac{4}{80} = \frac{39}{40}$, and $|\frac{L'}{L}(s,\chi_{-d})| \le |\frac{\zeta'}{\zeta}(\frac{43}{40})| = O(1)$ by absolute convergence for $\sigma \ge \frac{43}{40}$) yields $|\frac{L'}{L}(\sigma+it,\chi_{-d})| \ll \log d$ uniformly for $\sigma \ge \frac{39}{40}$, $|t| \le T/2$. Put $Y := (\log d)^{40}$ in the Mellin identity
+\[
+\sum_{n=1}^\infty \frac{\Lambda(n)\chi_{-d}(n)}{n}e^{-n/Y} \;=\; -\frac{1}{2\pi i}\int_{(2)}\frac{L'}{L}(1+w,\chi_{-d})\,Y^w\Gamma(w)\,dw.
+\]
+The left-hand side has modulus at most $\log Y + O(1) = 40\log\log d + O(1)$. Shifting the contour to $\Re(w) = -\frac{1}{40}$ for $|\Im(w)| \le T/2$ and $\Re(w) = \frac{1}{2}$ for $|\Im(w)| > T/2$ (with horizontal segments at $|\Im(w)| = T/2$) passes only the simple pole at $w = 0$ with residue $-\frac{L'}{L}(1,\chi_{-d})$. Since $|\Gamma(\sigma+it)| \ll e^{-\pi|t|/3}$ away from poles and $Y^{-1/40}\log d = 1$, the shifted integral is $O(1)$ effectively, proving the bound.
+\end{proof}
+
+Combining Lemma~\ref{lem:montgomery} with Tatuzawa~\cite{Tat51} and P\'olya--Vinogradov inside~\cite[Theorem~11.1 and Corollary~11.2]{Pas24a} makes Pasten's CM-field count completely effective: for any $\theta, \delta > 0$, there is an effectively computable $N_1(\theta,\delta)$ such that whenever $N = DM \ge N_1(\theta,\delta)$ and $x > N^{1/2+\delta}$, the set $S_\theta(D,M,x)$ satisfies $\# S_\theta(D,M,x) > x^{1-\delta}$, and every $d \in S_\theta(D,M,x)$ satisfies $x < d \le 2x$, $d \equiv 3 \pmod 4$ squarefree, the $(D,M)$-Heegner hypothesis, $h(-d) > d^{1/2-\theta}$, and $|\frac{L'}{L}(1,\chi_{-d})| \le 41\log\log d$.
+
+\subsection{Geometry of the Trace-Zero Eichler Lattice $\OO_0^D(M)^0$}
+
+Let $B_D$ be the indefinite division quaternion algebra over $\QQ$ of discriminant $D > 1$, embedded via $\iota_\infty : B_D \hookrightarrow M_2(\RR)$, and let $\OO_0^D(M) \subset B_D$ be the Eichler order of level $M$ attached to $U_0^D(M)$. Write $\OO_0^D(M)^0 := \{\gamma \in \OO_0^D(M) : \trd(\gamma) = 0\} \cong \ZZ^3$. For $z_0 \in \HH$, pick $g_{z_0} \in \SL_2(\RR)$ with $g_{z_0}\cdot z_0 = i$ and define the $\mathrm{SO}_2(\RR)$-invariant Frobenius norm on $B_D^0$ centered at $z_0$ by
+\[
+\|\gamma\|_{z_0}^2 \;:=\; \tr\Bigl(\bigl(g_{z_0}\iota_\infty(\gamma)g_{z_0}^{-1}\bigr)\bigl(g_{z_0}\iota_\infty(\gamma)g_{z_0}^{-1}\bigr)^t\Bigr).
+\]
+
+\begin{lemma}[Frobenius Norm, Covolume, Commutator Identity, and Local CM Count]\label{lem:eichler}
+\begin{enumerate}
+\item For any $\gamma \in M_2(\RR)^0$ with $\det(\gamma) = \pm d$ ($d > 0$) and every $z_0 \in \HH$:
+\begin{itemize}
+\item if $\det(\gamma) = +d$ (elliptic, unique fixed point $\tau_\gamma \in \HH$), then $\|\gamma\|_{z_0}^2 = 2d\cosh(2d_{\HH}(z_0, \tau_\gamma))$;
+\item if $\det(\gamma) = -d$ (hyperbolic, geodesic axis $\ell_\gamma \subset \HH$), then $\|\gamma\|_{z_0}^2 = 2d\cosh(2d_{\HH}(z_0, \ell_\gamma))$.
+\end{itemize}
+\item For every $z_0 \in \HH$, $\covol_{\|\cdot\|_{z_0}}(\OO_0^D(M)^0) = \frac{I}{\sqrt{2}} N$ where $I := [\OO_0^D(M) : \ZZ\cdot 1 \oplus \OO_0^D(M)^0] \in \{1, 2\}$.
+\item For all $v_1, v_2 \in B_D^0$ and $z \in \HH$,
+\[
+\|[v_1, v_2]\|_z^2 \;=\; 2\bigl(\|v_1\|_z^2\|v_2\|_z^2 - \langle v_1, v_2\rangle_z^2\bigr).
+\]
+Moreover, for all $b_1, b_2 \in \OO_0^D(M)^0$, $N = DM \mid \nrd(b_1 b_2 - b_2 b_1)$.
+\item Let $0 < \lambda_1 \le \lambda_2 \le \lambda_3$ be the successive minima of $\OO_0^D(M)^0$ under $\|\cdot\|_{\tilde{z}_m}$ at $\tilde{z}_m \in \HH$. Then $\lambda_3 \le \sqrt{2}\lambda_1\lambda_2$ and $\lambda_1\lambda_2 \ge \sqrt{N}$ uniformly on $\HH$. Furthermore, for fixed $r = \frac{1}{8(\log 6)^3}$, the number $\mathcal{N}_m(x)$ of points $\tau \in B_{\HH}(\tilde{z}_m, r)$ arising as fixed points of optimal embeddings $\OO_{K_{-d}} \hookrightarrow \OO_0^D(M)$ with squarefree $d \in (x, 2x]$ ($d \equiv 3 \pmod 4$) satisfies effectively
+\[
+\mathcal{N}_m(x) \;\ll\; 1 + \frac{x}{\lambda_1\lambda_2} + \frac{x^{3/2}}{N}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Conjugate $z_0 \mapsto i$. In the elliptic case with fixed point $x + iy$, any trace-zero matrix $\bigl(\begin{smallmatrix} u & v \\ w & -u \end{smallmatrix}\bigr)$ of determinant $d$ satisfies $w = \pm\sqrt{d}/y$, $u = wx$, $v = -(d+u^2)/w$, yielding $2u^2 + v^2 + w^2 = 2d(\frac{(x^2+y^2+1)^2}{2y^2} - 1) = 2d\cosh(2d_{\HH}(x+iy, i))$. In the hyperbolic case, conjugate $\ell_\gamma$ to $i\RR_{>0}$ so $\gamma = \mathrm{diag}(\sqrt{d}, -\sqrt{d})$ and $z_0 = r e^{i\theta}$ ($\cosh d_{\HH}(z_0, \ell_\gamma) = 1/\sin\theta$); conjugating $z_0 \mapsto i$ maps $\gamma$ to $\bigl(\begin{smallmatrix} \sqrt{d} & 2\sqrt{d}\cot\theta \\ 0 & -\sqrt{d} \end{smallmatrix}\bigr)$, whose squared Frobenius norm is $2d(1+2\cot^2\theta) = 2d\cosh(2d_{\HH}(z_0, \ell_\gamma))$.
+
+(2) In the Frobenius-orthonormal basis $e_1 = \frac{1}{\sqrt{2}}\bigl(\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\bigr)$, $e_2 = \frac{1}{\sqrt{2}}\bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$, $e_3 = \frac{1}{\sqrt{2}}\bigl(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\bigr)$ of $M_2(\RR)^0$, the Killing form $\tr(AB)$ is diagonal with entries $(+1, +1, -1)$, so the Frobenius Gram determinant equals $|\det(\tr(v_i v_j))|$. Since the Eichler order $\OO_0^D(M)$ has $4$-dimensional Killing Gram determinant $-N^2$ and $\ZZ\cdot 1$ is Killing-orthogonal to $\OO_0^D(M)^0$ with $\tr(1\cdot 1) = 2$, taking square roots yields $\frac{I}{\sqrt{2}} N$.
+
+(3) Direct multiplication gives $[e_1, e_2] = \sqrt{2} e_3$, $[e_2, e_3] = -\sqrt{2} e_1$, $[e_3, e_1] = -\sqrt{2} e_2$, whence Lagrange's identity gives $\|[v_1, v_2]\|_z^2 = 2(\|v_1\|_z^2\|v_2\|_z^2 - \langle v_1, v_2\rangle_z^2)$. For level divisibility: at each $p \mid D$, $\OO_p := \OO_0^D(M) \otimes \ZZ_p$ is the unique maximal order of the division algebra $B_D \otimes \QQ_p$ with maximal two-sided ideal $\mathfrak{P}_p$ ($\nrd(\mathfrak{P}_p) = p\ZZ_p$) and commutative residue field $\OO_p/\mathfrak{P}_p \cong \FF_{p^2}$, so $[b_1, b_2] \in \mathfrak{P}_p$ and $p \mid \nrd([b_1, b_2])$. At each $p^a \parallel M$, $\OO_0^D(M) \otimes \ZZ_p \cong \bigl(\begin{smallmatrix} \ZZ_p & \ZZ_p \\ p^a\ZZ_p & \ZZ_p \end{smallmatrix}\bigr)$, and writing $b_i = \bigl(\begin{smallmatrix} x_i & y_i \\ p^a z_i & -x_i \end{smallmatrix}\bigr)$ gives
+\[
+\det([b_1, b_2]) \;=\; -p^{2a}(y_1 z_2 - y_2 z_1)^2 - 4p^a(x_1 y_2 - x_2 y_1)(z_1 x_2 - z_2 x_1) \;\equiv\; 0 \pmod{p^a}.
+\]
+Since $\gcd(D, M) = 1$, $N = DM \mid \nrd([b_1, b_2])$.
+
+(4) In dimension $3$ ($\le 4$), the successive minima of any $3$-dimensional lattice are attained by a Minkowski-reduced $\ZZ$-basis $(b_1, b_2, b_3)$ of $\OO_0^D(M)^0$ at $\tilde{z}_m$ with $\|b_i\|_{\tilde{z}_m} = \lambda_i$ and $\lambda_1\lambda_2\lambda_3 \le \sqrt{2}\covol(\OO_0^D(M)^0)$ (van der Waerden~\cite{vdW56}, matching Hermite's constant $\gamma_3^3 = 2$). Because $B_D$ is a division algebra ($D > 1$) and $b_1, b_2$ are $\QQ$-linearly independent, $[b_1, b_2] \neq 0$ has $\nrd([b_1, b_2]) \neq 0$ and is Killing-orthogonal to $b_1, b_2$, so $[b_1, b_2] \notin \QQ b_1 \oplus \QQ b_2$. Hence $\lambda_3 \le \|[b_1, b_2]\|_{\tilde{z}_m} \le \sqrt{2}\lambda_1\lambda_2$ by~(3). Moreover, since $N \mid \nrd([b_1, b_2]) \neq 0$ by~(3), parts~(1) and~(3) give directly
+\[
+2N \;\le\; 2|\nrd([b_1, b_2])| \;\le\; \|[b_1, b_2]\|_{\tilde{z}_m}^2 \;\le\; 2\lambda_1^2\lambda_2^2 \implies \lambda_1\lambda_2 \;\ge\; \sqrt{N}.
+\]
+
+Each CM point $\tau \in B_{\HH}(\tilde{z}_m, r)$ from an optimal embedding $\iota : \OO_{K_{-d}} \hookrightarrow \OO_0^D(M)$ yields $\gamma_\tau := 2\iota(\frac{1+\sqrt{-d}}{2}) - 1 \in \OO_0^D(M)^0$ with $\trd(\gamma_\tau) = 0$, $\nrd(\gamma_\tau) = d \in (x, 2x]$ squarefree, and $\|\gamma_\tau\|_{\tilde{z}_m} \le R_0 := \sqrt{4x\cosh(2r)}$ by~(1). Since $\gamma_\tau$ uniquely determines its fixed point $\tau \in \HH$, the map $\tau \mapsto \{\pm\gamma_\tau\}$ is injective. Writing $\gamma_\tau = c_1 b_1 + c_2 b_2 + c_3 b_3$, Cramer's rule and $\lambda_1\lambda_2\lambda_3 \le \sqrt{2}\covol$ give $|c_i| \le \sqrt{2} R_0/\lambda_i$ ($i = 1, 2, 3$).
+\begin{itemize}
+\item If $c_2 = c_3 = 0$, then $d = c_1^2\nrd(b_1)$; because $d$ is squarefree, $c_1 = \pm 1$, contributing at most $1$ point.
+\item If $c_3 = 0$ and $c_2 \neq 0$, counting $|c_1| \le \sqrt{2}R_0/\lambda_1$ and $1 \le |c_2| \le \sqrt{2}R_0/\lambda_2$ contributes $\ll \frac{R_0^2}{\lambda_1\lambda_2} + \frac{R_0}{\lambda_2} \ll 1 + \frac{x}{\lambda_1\lambda_2}$ (using $\lambda_2 \ge \sqrt{\lambda_1\lambda_2}$ and AM--GM).
+\item If $c_3 \neq 0$, counting $1 \le |c_3| \le \sqrt{2}R_0/\lambda_3$ contributes $\ll \frac{R_0^3}{\lambda_1\lambda_2\lambda_3} + \frac{R_0^2}{\lambda_1\lambda_3} + \frac{R_0^2}{\lambda_2\lambda_3} + \frac{R_0}{\lambda_3} \ll 1 + \frac{x}{\lambda_1\lambda_2} + \frac{x^{3/2}}{N}$ (using $\lambda_1\lambda_2\lambda_3 \ge N/\sqrt{2}$ and $\lambda_3 \ge \lambda_2$).
+\end{itemize}
+Summing the three cases yields $\mathcal{N}_m(x) \ll 1 + \frac{x}{\lambda_1\lambda_2} + \frac{x^{3/2}}{N}$.
+\end{proof}
+
+\subsection{The Complete-Orbit CM Averaging Theorem}
+
+We now connect Pasten's arithmetic height inequality on complete Galois orbits (\cite[Proposition~14.2]{Pas24a}) directly to a geometric mean-value estimate on a torsion-free cover $Y \to X_0^D(M)^{\mathrm{an}}$, tracking all orbit weights, multiplicities, lifts, and overlaps explicitly.
+
+\begin{proposition}[Complete-Orbit CM Averaging Bridge]\label{prop:cm-avg}
+Let $N = DM$ ($D > 1$) be admissible, let $0 < \delta \le 1/6$, set $\theta := \delta/5$ and $x := N^{2/3+\delta}$, and assume $N \ge N_2(\delta)$ (effectively computable). Fix a prime $5 \le \ell \le 10\log N$ with $\ell \nmid N$ (\cite[Lemma~5.2]{Pas24a}), let $U' := U_0^D(M) \cap U_1^D(\ell)$, and let $\pi : Y := X_{U'}^{\mathrm{an}} \to X_0^D(M)^{\mathrm{an}}$ be the natural covering map of degree $d_\ell := [\tilde{\Gamma}_{U_0^D(M)} : \tilde{\Gamma}_{U'}] \le \ell^2 \ll (\log N)^2$. Set $r := \frac{1}{8(\log 6)^3}$ and fix a maximal $r$-separated net $\{z_1, \dots, z_T\} \subset Y$.
+
+Then for every nonzero integral modular form $f \in \Scal_2^D(M)$, there exists a finite set $\Pcal \subset Y$ of pairwise distinct lifted CM points (bijectively lifting a disjoint union $\Qcal = \bigsqcup_{d \in S_\theta^*} \Orb(P_{-d}) \subset X_0^D(M)^{\mathrm{an}}$ of complete non-vanishing Galois orbits) of cardinality $W := |\Pcal| > \frac{1}{2} N^{1+\delta/2}$ such that, putting
+\[
+X_{\tilde{Q}} \;:=\; \frac{|f(\tau_{\tilde{Q}})|^2(\Im\tau_{\tilde{Q}})^2}{\|f\|_{U_0^D(M),2}^2} \qquad (\tilde{Q} \in \Pcal,\;\; \xi_{U'}(\tau_{\tilde{Q}}) = \tilde{Q}),
+\]
+the following hold with effective absolute constants $C(r) := \frac{e^{2r}}{4\pi\tanh^2(r/2)}$ and $K_{\mathrm{ov}} := \frac{\sinh^2(5r/4)}{\sinh^2(r/4)} < 26$:
+\begin{enumerate}
+\item \emph{(Arithmetic orbit-averaged lower bound):}
+\[
+-2\log\|f\|_{U_0^D(M),2} \;\le\; \log(xD) + 2\log M + \frac{1}{W}\sum_{\tilde{Q} \in \Pcal}\log X_{\tilde{Q}} + O(\log\log N).
+\]
+\item \emph{(Pointwise upper bound):} For every $\tilde{Q} \in \Pcal$, $X_{\tilde{Q}} \le C(r)\, d_\ell \ll (\log N)^2$.
+\item \emph{(Geometric mean-value bound on any subset):} For every nonempty subset $\Pcal' \subseteq \Pcal$ of cardinality $W' := |\Pcal'|$,
+\[
+\frac{1}{W'}\sum_{\tilde{Q} \in \Pcal'} X_{\tilde{Q}} \;\le\; C(r)\, K_{\mathrm{ov}}\, d_\ell \cdot \frac{\max_{m : \Pcal' \cap B_Y(z_m, r) \neq \emptyset} \mathcal{N}_m(x)}{W'},
+\]
+where $\mathcal{N}_m(x)$ is the local CM count of Lemma~\ref{lem:eichler}(4) at a preimage $\tilde{z}_m \in \HH$ of $z_m$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: Complete Galois orbits, exact multiplicities, and disjointness.}
+For each $d \in S_\theta(D,M,x)$ (from §2.1, $\#S_\theta > x^{1-\delta}$), let $P_{-d} := P_{K_{-d}, U_0^D(M)} \in X_0^D(M)(H_{K_{-d}})$ be the Heegner point attached to $K_{-d}$ (with $K_{-d}\cdot \QQ(P_{-d}) = H_{K_{-d}}$ as in~\cite[\S14.2]{Pas24a}). Let $\Orb(P_{-d}) := \{P_{-d}^\sigma : \sigma : H_{K_{-d}} \to \CC\} \subset X_0^D(M)(\CC)$ be its complete Galois orbit over $\QQ$, and define the exact distinct-point orbit weight
+\[
+w_d \;:=\; |\Orb(P_{-d})| \;=\; [\QQ(P_{-d}) : \QQ] \;\in\; \{h(-d),\; 2h(-d)\}.
+\]
+Because $\mathrm{Gal}(H_{K_{-d}}/\QQ)$ acts transitively on the embeddings $\sigma : H_{K_{-d}} \to \CC$, every distinct point $Q \in \Orb(P_{-d})$ occurs with the exact same multiplicity $m_d := [H_{K_{-d}} : \QQ(P_{-d})] \in \{1, 2\}$ in the sum over $\sigma : H_{K_{-d}} \to \CC$. Hence, for any $d$ such that $f$ does not vanish on $\Orb(P_{-d})$, Pasten's~\cite[Proposition~14.2]{Pas24a} rewrites with multiplicity $1$ on distinct points as
+\begin{equation}\label{eq:liouville-orb}
+2h_{\mathrm{Ar}}(P_{K_{-d}}) + 2\log(2M) \;\ge\; -\frac{1}{w_d}\sum_{Q \in \Orb(P_{-d})} \log\bigl(|f(\tau_Q)|^2(\Im\tau_Q)^2\bigr),
+\end{equation}
+where $\tau_Q \in \HH$ is any preimage of $Q$ under $\xi_{U_0^D(M)}$ (the value $|f(\tau_Q)|\Im(\tau_Q)$ is invariant under $\tilde{\Gamma}_{U_0^D(M)}$).
+
+To verify pairwise disjointness across distinct discriminants, suppose $Q \in \Orb(P_{-d}) \cap \Orb(P_{-d'})$ with preimage $\tau \in \HH$ under $\xi_{U_0^D(M)}$. Then $\tau$ is the fixed point in $\HH$ of both an optimal embedding $\iota : \OO_{K_{-d}} \hookrightarrow \OO_0^D(M)$ and an optimal embedding $\iota' : \OO_{K_{-d'}} \hookrightarrow \OO_0^D(M)$. Under $\iota_\infty : B_D \hookrightarrow M_2(\RR)$, the real stabilizer subalgebra $\{A \in M_2(\RR) : A\cdot\tau = \tau\} \cup \{0\} \cong \CC$ is commutative, so $\iota(K_{-d})$ and $\iota'(K_{-d'})$ commute inside $B_D$. Picking any non-scalar $\gamma \in \iota(K_{-d}) \setminus \QQ$, its centralizer in the quaternion division algebra $B_D$ is the quadratic field $\mathrm{Cent}_{B_D}(\gamma) = \QQ(\gamma) = \iota(K_{-d})$, forcing $\iota'(K_{-d'}) \subseteq \iota(K_{-d})$ and hence $\iota'(K_{-d'}) = \iota(K_{-d})$ by $\QQ$-dimension. Thus $K_{-d} \cong K_{-d'}$; since $-d$ and $-d'$ are fundamental discriminants, $d = d'$. Consequently, the orbits $\Orb(P_{-d})$ ($d \in S_\theta(D,M,x)$) are \emph{pairwise disjoint} subsets of $X_0^D(M)^{\mathrm{an}}$.
+
+\emph{Step 2: Non-vanishing count $W$.}
+Let $S_\theta^* \subseteq S_\theta(D,M,x)$ be the subset of $d$ for which $f$ does not vanish on $\Orb(P_{-d})$. By~\cite[Lemma~14.3]{Pas24a} with $\eta_0 = \delta/5$, vanishing of $f$ is Galois-invariant and $f$ has at most $N^{1+\delta/5}$ distinct zeros on $X_0^D(M)^{\mathrm{an}}$. By pairwise disjointness of the orbits, $\sum_{d \in S_\theta \setminus S_\theta^*} w_d \le N^{1+\delta/5}$. Meanwhile, since $w_d \ge h(-d) > x^{1/2-\theta}$ for all $d \in S_\theta$ and $\#S_\theta > x^{1-\delta}$,
+\[
+W_{\mathrm{tot}} \;:=\; \sum_{d \in S_\theta} w_d \;>\; x^{(1-\delta)+(1/2-\theta)} \;=\; N^{(\frac{2}{3}+\delta)(\frac{3}{2}-\frac{6}{5}\delta)} \;\ge\; N^{1+\frac{1}{2}\delta} \;>\; 2 N^{1+\delta/5}
+\]
+for effective $N \ge N_2(\delta)$ (as $(\frac{2}{3}+\delta)(\frac{3}{2}-\frac{6}{5}\delta) = 1 + \frac{7}{10}\delta - \frac{6}{5}\delta^2 \ge 1 + \frac{1}{2}\delta$ for $0 < \delta \le \frac{1}{6}$). Setting $\Qcal := \bigsqcup_{d \in S_\theta^*} \Orb(P_{-d})$, we obtain $W := |\Qcal| = \sum_{d \in S_\theta^*} w_d > \frac{1}{2} N^{1+\delta/2}$.
+
+\emph{Step 3: Single-lift set $\Pcal \subset Y$ and Proof of (1).}
+For each distinct point $Q \in \Qcal \subset X_0^D(M)^{\mathrm{an}}$, choose one preimage $\tilde{Q} \in \pi^{-1}(Q) \subset Y$, forming $\Pcal := \{\tilde{Q} : Q \in \Qcal\}$ of cardinality $|\Pcal| = W$. For every $\tilde{Q} \in \Pcal$ and $\tau_{\tilde{Q}} \in \HH$ with $\xi_{U'}(\tau_{\tilde{Q}}) = \tilde{Q}$, we have $\xi_{U_0^D(M)}(\tau_{\tilde{Q}}) = Q$, so $X_{\tilde{Q}} = |f(\tau_{\tilde{Q}})|^2(\Im\tau_{\tilde{Q}})^2/\|f\|_{U_0^D(M),2}^2$ depends only on $Q$.
+
+By~\cite[Theorem~13.2 and (13.6)]{Pas24a} and Lemma~\ref{lem:montgomery}, every $d \in S_\theta^*$ satisfies $2h_{\mathrm{Ar}}(P_{K_{-d}}) \le \log(2xD) + 82\log\log(2x) + O(1)$. Multiplying~\eqref{eq:liouville-orb} by $w_d$, summing over $d \in S_\theta^*$, dividing by $W = \sum_{d \in S_\theta^*} w_d$, and substituting $|f(\tau_{\tilde{Q}})|^2(\Im\tau_{\tilde{Q}})^2 = X_{\tilde{Q}}\|f\|_{U_0^D(M),2}^2$ yields
+\[
+\log(xD) + 2\log M + O(\log\log N) \;\ge\; -\frac{1}{W}\sum_{\tilde{Q}\in\Pcal}\log X_{\tilde{Q}} - 2\log\|f\|_{U_0^D(M),2},
+\]
+which rearranges directly to~(1).
+
+\emph{Step 4: Torsion-free packing, local injectivity, and Proof of (2)--(3).}
+Because $\ell \ge 5$, $\tilde{\Gamma}_{U'}$ acts freely on $\HH$, and~\cite[Lemma~8.3]{Pas24a} bounds the injectivity radius of $Y$ below by $\rho_Y \ge r_0 := \frac{1}{2(\log 6)^3} = 4r$. By maximality of the $r$-separated net $\{z_1,\dots,z_T\}$, the balls $B_Y(z_m, r)$ cover $Y$, the half-balls $B_Y(z_m, r/2)$ are pairwise disjoint, and each doubled ball $B_Y(z_m, 2r)$ ($2r < \rho_Y$) lifts isometrically to $B_{\HH}(\tilde{z}_m, 2r) \subset \HH$. For any $z \in Y$, every $z_m$ with $z \in B_Y(z_m, 2r)$ satisfies $B_Y(z_m, r/2) \subseteq B_Y(z, 5r/2)$; since $5r/2 = \frac{5}{8}r_0 < \rho_Y$ also lifts isometrically to $\HH$, the multiplicity of the covering $\{B_Y(z_m, 2r)\}$ at every point $z \in Y$ is at most
+\[
+K_{\mathrm{ov}} \;=\; \frac{\Area_{\HH}(B(5r/2))}{\Area_{\HH}(B(r/2))} \;=\; \frac{\sinh^2(5r/4)}{\sinh^2(r/4)} \;<\; 26.
+\]
+Since the Petersson norm in~\cite[\S8.1]{Pas24a} is unnormalized over the fundamental domain, $\|f\|_{U',2}^2 = d_\ell\|f\|_{U_0^D(M),2}^2$. For any $\tilde{Q} \in \Pcal \cap B_Y(z_m, r)$, its unique preimage $\tau_{\tilde{Q}} \in B_{\HH}(\tilde{z}_m, r)$ satisfies $B_{\HH}(\tau_{\tilde{Q}}, r) \subseteq B_{\HH}(\tilde{z}_m, 2r)$, so~\cite[Lemma~8.5]{Pas24a} gives
+\begin{equation}\label{eq:local-l2}
+|f(\tau_{\tilde{Q}})|^2(\Im\tau_{\tilde{Q}})^2 \;\le\; C(r)\int_{B_{\HH}(\tau_{\tilde{Q}}, r)} |f(z)|^2 y^2 d\mu_{\HH}(z) \;\le\; C(r)\int_{B_Y(z_m, 2r)} |f(z)|^2 y^2 d\mu_{\HH}(z).
+\end{equation}
+Bounding the integral on the right by $\|f\|_{U',2}^2 = d_\ell\|f\|_{U_0^D(M),2}^2$ and dividing by $\|f\|_{U_0^D(M),2}^2$ proves~(2).
+
+Finally, since $C(U_0^D(M)) = (1)$, every $\tau_{\tilde{Q}} \in B_{\HH}(\tilde{z}_m, r)$ ($\tilde{Q} \in \Pcal \cap B_Y(z_m, r)$) is the fixed point of an optimal embedding $\OO_{K_{-d}} \hookrightarrow \OO_0^D(M)$ into the \emph{same} Eichler order $\OO_0^D(M)$ with squarefree $d \in (x, 2x]$, $d \equiv 3 \pmod 4$. Because the points $\tilde{Q} \in \Pcal \cap B_Y(z_m, r)$ are pairwise distinct in $Y$, their unique preimages $\tau_{\tilde{Q}} \in B_{\HH}(\tilde{z}_m, r)$ are pairwise distinct in $\HH$, whence $|\Pcal' \cap B_Y(z_m, r)| \le \mathcal{N}_m(x)$ for every $\Pcal' \subseteq \Pcal$ and every $m$. Summing~\eqref{eq:local-l2} over $\tilde{Q} \in \Pcal'$ (assigning each $\tilde{Q}$ to one covering ball $B_Y(z_m, r)$) and using the overlap bound $K_{\mathrm{ov}}$ yields
+\[
+\sum_{\tilde{Q} \in \Pcal'} |f(\tau_{\tilde{Q}})|^2(\Im\tau_{\tilde{Q}})^2 \;\le\; C(r)\, K_{\mathrm{ov}}\left(\max_{m : \Pcal' \cap B_Y(z_m, r) \neq \emptyset} \mathcal{N}_m(x)\right) d_\ell\|f\|_{U_0^D(M),2}^2.
+\]
+Dividing by $W'\|f\|_{U_0^D(M),2}^2$ proves~(3).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:5-12}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:5-12}]
+Fix $\varepsilon > 0$ and put $\delta := \min\{\frac{1}{8}, \varepsilon\}$, $\theta := \delta/5$, and $x := N^{2/3+\delta}$. By Lemma~\ref{lem:eichler}(4) with the uniform lower bound $\lambda_1\lambda_2 \ge \sqrt{N}$, every ball $m$ satisfies
+\[
+\mathcal{N}_m(x) \;\ll\; 1 + \frac{x}{N^{1/2}} + \frac{x^{3/2}}{N} \;\ll\; N^{\frac{1}{6}+\delta}
+\]
+(as $\frac{1}{6}+\delta > \frac{3}{2}\delta$ for $\delta \le \frac{1}{8}$). Applying Proposition~\ref{prop:cm-avg}(1) and~(3) with $\Pcal' = \Pcal$ ($W' = W > \frac{1}{2}N^{1+\delta/2}$) and Jensen's inequality $\frac{1}{W}\sum_{\tilde{Q}\in\Pcal}\log X_{\tilde{Q}} \le \log(\frac{1}{W}\sum_{\tilde{Q}\in\Pcal} X_{\tilde{Q}})$ yields
+\begin{align*}
+-2\log\|f\|_{U_0^D(M),2} &\le \log(xD) + 2\log M + \log\!\left(C(r)K_{\mathrm{ov}} d_\ell \frac{N^{\frac{1}{6}+\delta}}{N^{1+\frac{1}{2}\delta}}\right) + O(\log\log N) \\
+&= \left(\frac{5}{3} + \delta\right)\log N + \log M + \left(-\frac{5}{6} + \frac{1}{2}\delta\right)\log N + O(\log\log N) \\
+&= \left(\frac{5}{6} + \frac{3}{2}\delta\right)\log N + \log M + O(\log\log N).
+\end{align*}
+Dividing by $2$ gives $-\log\|f\|_{U_0^D(M),2} \le (\frac{5}{12} + \frac{3}{4}\delta)\log N + \frac{1}{2}\log M + O(\log\log N)$, which is $\le (\frac{5}{12}+\varepsilon)\log N + \frac{1}{2}\log M$ for effective $N \ge N_0(\varepsilon)$.
+\end{proof}
+
+\section{Thin-Locus Hyperbolic Area and Proof of Theorem~\ref{thm:1-3}}
+
+We now sharpen $\frac{5}{12}$ to the minimax floor $\frac{1}{3}$ by bounding the hyperbolic area of the $R$-thin locus on $X_0^D(M)^{\mathrm{an}} = \Gamma_M\backslash\HH$, where $\Gamma_M := \OO_0^D(M)^{\times,1}/\{\pm 1\}$ and $\Gamma_1 := \OO_D^{\times,1}/\{\pm 1\}$ (for a maximal order $\OO_D \supseteq \OO_0^D(M)$).
+
+\subsection{Uniform Weighted Orbital Count (Overorders, Orientations, and Stabilizers)}
+
+For an integer $d_0 \ge 1$ and sign $\sigma \in \{+1, -1\}$, consider the set of $\Gamma_1$-conjugacy classes $[\gamma_0]$ of primitive elements $\gamma_0 \in \OO_D^0$ with $\nrd(\gamma_0) = \sigma d_0$. Define the weighted orbital sum
+\[
+S_\sigma(D; d_0) \;:=\; \sum_{\substack{[\gamma_0] \in \Gamma_1 \backslash \OO_D^0 \\ \gamma_0 \text{ prim.},\; \nrd(\gamma_0) = \sigma d_0}} w_{\Gamma_1}(\gamma_0),
+\]
+where $w_{\Gamma_1}(\gamma_0) := 1$ if $\sigma = +1$ (elliptic), and $w_{\Gamma_1}(\gamma_0) := \ell_1(\gamma_0) = 2\log\epsilon_1(\gamma_0)$ if $\sigma = -1$ (hyperbolic), with $\epsilon_1(\gamma_0) > 1$ the generator of the infinite cyclic stabilizer $\Stab_{\Gamma_1}(\gamma_0) = (\OO_D \cap \QQ(\gamma_0))^{\times,1}/\{\pm 1\}$.
+
+\begin{lemma}[Uniform Effective $\Gamma_1$-Orbital Bound]\label{lem:orbital}
+For every $\varepsilon_1 > 0$, uniformly in $D > 1$ and $d_0 \ge 1$ (with effectively computable implied constant),
+\[
+S_\sigma(D; d_0) \;\ll_{\varepsilon_1}\; (D d_0)^{\varepsilon_1}\sqrt{d_0}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $B_D$ is a division algebra, $\Delta_{\mathrm{raw}} := -4\sigma d_0$ cannot be a square (otherwise $\gamma_0^2 = t^2$ would give zero divisors in $B_D$). Write $-4\sigma d_0 = f_{\max}^2 \Delta_K$, where $\Delta_K$ is the fundamental discriminant of $K := \QQ(\sqrt{-\sigma d_0})$ and $f_{\max} \ge 1$. For any $\gamma_0 \in \OO_D^0$ with $\nrd(\gamma_0) = \sigma d_0$, we have $\ZZ[\gamma_0] \subseteq \OO_D \cap \QQ(\gamma_0) \subseteq \OO_K$, so $\OO_D \cap \QQ(\gamma_0)$ is the unique quadratic order $\OO_f$ of conductor $f$ in $K$ for some divisor $f \mid f_{\max}$ (discriminant $\Delta_f = f^2 \Delta_K$), and $\OO_f \hookrightarrow \OO_D$ is an \emph{optimal} embedding.
+
+Because $B_D$ is indefinite over $\QQ$ (split at $\infty$), the Eichler condition holds, so $\OO_D$ has class number and type number $1$. At each ramified prime $p \mid D$, the unique maximal order $\OO_{D,p} = \{x \in B_{D,p} : v_p(\nrd(x)) \ge 0\}$ of the division algebra $B_{D,p}$ satisfies $\OO_{D,p} \cap K_p = \OO_{K,p}$, so an optimal embedding $\OO_f \hookrightarrow \OO_D$ can exist only when $\gcd(f, D) = 1$, with local embedding factor $e_p(\OO_f, \OO_{D,p}) = 1 - (\frac{K}{p}) \in \{0, 1, 2\}$. By Eichler--Vign\'eras~\cite{Eic56} and~\cite[Ch.~III, Th\'eor\`eme~5.11]{Vig80} (accounting for norm-$1$ conjugacy via the narrow class number $h^+(\OO_f) \le 2h(\OO_f)$ in both the imaginary and real quadratic cases, and at most $2$ orientations $\gamma_0 = \pm\iota(\sqrt{-\sigma d_0})$ per optimal embedding), the number of $\Gamma_1$-conjugacy classes with exact order $\OO_f$ is at most $2\cdot h^+(\OO_f)\prod_{p \mid D}(1 - (\frac{K}{p})) \le 4\cdot 2^{\omega(D)} h(\OO_f)$.
+
+\begin{itemize}
+\item \emph{Elliptic case ($\sigma = +1$, $\Delta_K < 0$):} By the order class-number formula, $h(\OO_f) \le h(\OO_K)\, f\prod_{p\mid f}(1 + 1/p)$. By Dirichlet's formula $h(\OO_K) = \frac{w_K\sqrt{|\Delta_K|}}{2\pi}L(1,\chi_K)$ and the effective P\'olya--Vinogradov upper bound $L(1,\chi_K) \le \frac{1}{2}\log|\Delta_K| + 2$, we have
+\[
+h(\OO_f) \;\ll\; \sqrt{|\Delta_f|}(\log|\Delta_K| + 2)\prod_{p \mid f}\Bigl(1 + \frac{1}{p}\Bigr) \;\ll_{\varepsilon_1}\; d_0^{\frac{1}{2} + \frac{\varepsilon_1}{2}}.
+\]
+\item \emph{Hyperbolic case ($\sigma = -1$, $\Delta_K > 0$):} For every $\gamma_0$ with exact order $\OO_f$, the fundamental norm-$+1$ unit $\epsilon_f^+$ satisfies $\log\epsilon_f^+ \le 2 R(\OO_f)$, so $w_{\Gamma_1}(\gamma_0) = 2\log\epsilon_f^+ \le 4 R(\OO_f)$. In the product $h(\OO_f) R(\OO_f)$, the unit index $[\OO_K^\times : \OO_f^\times]$ cancels identically:
+\[
+h(\OO_f) R(\OO_f) \;=\; h(\OO_K) R(\OO_K)\cdot f\prod_{p \mid f}\Bigl(1 - \frac{\chi_K(p)}{p}\Bigr) \;=\; \frac{\sqrt{\Delta_f}}{2} L(1,\chi_K)\prod_{p \mid f}\Bigl(1 - \frac{\chi_K(p)}{p}\Bigr).
+\]
+Using the same effective upper bound $L(1,\chi_K) \le \frac{1}{2}\log\Delta_K + 2$ yields $h(\OO_f) R(\OO_f) \ll_{\varepsilon_1} d_0^{\frac{1}{2}+\frac{\varepsilon_1}{2}}$.
+\end{itemize}
+Summing over all divisors $f \mid f_{\max}$ ($\tau(f_{\max}) \le \tau(4d_0) \ll_{\varepsilon_1} d_0^{\varepsilon_1/2}$) and using $2^{\omega(D)} \le \tau(D) \ll_{\varepsilon_1} D^{\varepsilon_1}$ gives $S_\sigma(D; d_0) \ll_{\varepsilon_1} (D d_0)^{\varepsilon_1}\sqrt{d_0}$.
+\end{proof}
+
+\subsection{Thin-Locus Area Bound and Orbit--Stabilizer Lifting}
+
+For $R > 0$, define the $R$-thin locus on $X_0^D(M)^{\mathrm{an}} = \Gamma_M\backslash\HH$ by
+\[
+\Omega(R) \;:=\; \bigl\{z \in X_0^D(M)^{\mathrm{an}} : \exists\,\gamma \in \OO_0^D(M)^0 \setminus \{0\},\; N \mid \nrd(\gamma),\; \|\gamma\|_z \le R\bigr\}.
+\]
+
+\begin{lemma}[Thin-Locus Hyperbolic Area Bound]\label{lem:thin-area}
+For every $\varepsilon_{\mathrm{geom}} > 0$, uniformly in $R \ge \sqrt{2N}$, $D > 1$, and $M \ge 1$ ($N = DM$), with effectively computable implied constant,
+\[
+\Area_{\HH}\bigl(\Omega(R)\bigr) \;\ll_{\varepsilon_{\mathrm{geom}}}\; M_{\mathrm{sq}}\, N^{\varepsilon_{\mathrm{geom}}}\, \frac{R^3}{N}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $e := \varepsilon_{\mathrm{geom}} > 0$. We split into two ranges of $R$.
+
+\emph{Range 1 ($R \ge N^{2/3}$):} By the Eichler--Shimizu hyperbolic volume formula for $X_0^D(M)^{\mathrm{an}}$ (\cite[Ch.~IV]{Vig80}),
+\[
+\Area_{\HH}\bigl(\Omega(R)\bigr) \;\le\; \Area_{\HH}\bigl(X_0^D(M)^{\mathrm{an}}\bigr) \;=\; \frac{\pi}{3}\,\varphi(D)\, M\prod_{p \mid M}\Bigl(1 + \frac{1}{p}\Bigr) \;\ll_e\; N^{1+e} \;\le\; M_{\mathrm{sq}}\, N^e\, \frac{R^3}{N},
+\]
+since $R \ge N^{2/3} \implies R^3/N \ge N$ and $M_{\mathrm{sq}} \ge 1$.
+
+\emph{Range 2 ($\sqrt{2N} \le R < N^{2/3}$):} Set the smaller internal parameter $\alpha := \frac{6e}{7} > 0$. Any witness $\gamma \in \OO_0^D(M)^0 \setminus \{0\}$ with $N \mid \nrd(\gamma)$ and $\|\gamma\|_z \le R$ satisfies $|\nrd(\gamma)| = kN$ for an integer $1 \le k \le R^2/(2N)$ (since $\|\gamma\|_z^2 \ge 2|\nrd(\gamma)|$ by Lemma~\ref{lem:eichler}(1)). Fix $k$ and $\sigma \in \{+1, -1\}$, and put $\rho > 0$ via $\cosh(2\rho) = R^2/(2kN)$ (so $\sinh\rho \le \frac{R}{2\sqrt{kN}}$). For a single $\Gamma_M$-class $[\gamma]$:
+\begin{itemize}
+\item if $\sigma = +1$, the disk $B_{\HH}(\tau_\gamma, \rho)$ has area $4\pi\sinh^2(\rho/2) \le 2\pi\sinh\rho \le \frac{\pi R}{\sqrt{kN}}$;
+\item if $\sigma = -1$, letting $\ell_M(\gamma)$ denote the translation length of the generator of the infinite cyclic stabilizer $\Stab_{\Gamma_M}(\gamma)$, the image in $\Gamma_M\backslash\HH$ of the $\rho$-neighborhood $N_\rho(\ell_\gamma) \subset \HH$ is covered by $\Stab_{\Gamma_M}(\gamma)\backslash N_\rho(\ell_\gamma)$, which in Fermi coordinates $(s, u)$ ($d\mu_{\HH} = \cosh(u)\,ds\,du$) has area $2\ell_M(\gamma)\sinh\rho \le \ell_M(\gamma)\frac{R}{\sqrt{kN}}$.
+\end{itemize}
+Factor each $\Gamma_M$-class uniquely as $\gamma = c\cdot h$ ($c \ge 1$) where $h \in \OO_D^0$ is primitive in $\OO_D^0$ with $\nrd(h) = \sigma d_0$, $d_0 := kN/c^2$ (hence $c^2 \mid kN$). Group all such $\Gamma_M$-classes $[h]$ according to their ambient $\Gamma_1$-conjugacy class $[\gamma_0] = \Gamma_1 \cdot h$ (with stabilizer $S_1 := \Stab_{\Gamma_1}(\gamma_0)$).
+
+The map $g \mapsto h := g^{-1}\gamma_0 g$ induces a bijection between double cosets $S_1 g \Gamma_M \in S_1 \backslash \Gamma_1 / \Gamma_M$ and $\Gamma_M$-conjugacy classes $[h]$ inside $\Gamma_1 \cdot \gamma_0$: indeed, replacing $g$ by $s g u$ ($s \in S_1$, $u \in \Gamma_M$) sends $g^{-1}\gamma_0 g$ to $u^{-1} g^{-1}(s^{-1}\gamma_0 s)g u = u^{-1} h u$, which is $\Gamma_M$-conjugate to $h$ and satisfies $c\cdot u^{-1} h u \in \OO_0^D(M) \iff c h \in \OO_0^D(M)$ because $u \in \Gamma_M \subset \OO_0^D(M)^\times$ preserves $\OO_0^D(M)$. For the same reason, the right-coset count
+\[
+E(\gamma; M) \;:=\; \#\bigl\{g\Gamma_M \in \Gamma_1/\Gamma_M : c\cdot g^{-1}\gamma_0 g \in \OO_0^D(M)\bigr\}
+\]
+is well-defined independent of the choice of coset representative $g$. Under the left action of $S_1$ on the right-coset space $\Gamma_1/\Gamma_M$, the stabilizer of the coset $g\Gamma_M$ is $\{s \in S_1 : s g \Gamma_M = g\Gamma_M\} = S_1 \cap g\Gamma_M g^{-1}$, while the stabilizer of $h = g^{-1}\gamma_0 g$ in $\Gamma_M$ is $\Gamma_M \cap g^{-1} S_1 g = g^{-1}(S_1 \cap g\Gamma_M g^{-1})g$. Hence in the hyperbolic case ($\sigma = -1$), the closed geodesic length on $X_0^D(M)^{\mathrm{an}}$ satisfies
+\[
+\ell_M(h) \;=\; [S_1 : S_1 \cap g\Gamma_M g^{-1}]\,\ell_1(\gamma_0) \;=\; |S_1 \cdot (g\Gamma_M)|\,\ell_1(\gamma_0)
+\]
+by the orbit--stabilizer theorem, where $|S_1 \cdot (g\Gamma_M)|$ is the number of right cosets $g'\Gamma_M \in \Gamma_1/\Gamma_M$ contained in the double coset $S_1 g \Gamma_M$. Summing over all admissible double cosets in $S_1 \backslash \Gamma_1 / \Gamma_M$ yields the exact identity
+\[
+\sum_{\substack{[h] \in \Gamma_M \backslash (\Gamma_1\cdot\gamma_0) \\ c h \in \OO_0^D(M)}} \ell_M(h) \;=\; \ell_1(\gamma_0)\cdot E(\gamma; M).
+\]
+In the elliptic case ($\sigma = +1$), every admissible double coset contains at least one right coset $g\Gamma_M$, so the number of admissible $\Gamma_M$-classes lifting $[\gamma_0]$ is at most $E(\gamma; M)$.
+
+By strong approximation for $\SL_1(B_D)$ ($\gcd(D, M) = 1$, $B_D$ indefinite),
+\[
+\Gamma_1/\Gamma_M \;\cong\; \prod_{p^a \parallel M} \SL_2(\ZZ_p)/\Gamma_0(p^a), \qquad E(\gamma; M) \;=\; \prod_{p^a \parallel M} e_p(\gamma; p^a).
+\]
+Locally at $p^a \parallel M$, sending $g = \bigl(\begin{smallmatrix} u & r \\ v & s \end{smallmatrix}\bigr) \in \SL_2(\ZZ_p)$ to its first column $[u : v] \in \PP^1(\ZZ/p^a\ZZ)$ induces a bijection $\SL_2(\ZZ_p)/\Gamma_0(p^a) \xrightarrow{\sim} \PP^1(\ZZ/p^a\ZZ)$ (well-defined under right multiplication by $\Gamma_0(p^a) = \bigl(\begin{smallmatrix} * & * \\ p^a * & * \end{smallmatrix}\bigr)$, which scales the first column by a unit modulo $p^a$). Writing $\gamma_0 = \bigl(\begin{smallmatrix} x & y \\ z & -x \end{smallmatrix}\bigr)$ primitive mod $p$, direct multiplication shows that the lower-left entry of $g^{-1}\gamma_0 g$ is the binary quadratic form $Q_{\gamma_0}(u,v) = z u^2 - 2x uv - y v^2$. Hence $c\cdot g^{-1}\gamma_0 g \in \OO_0(p^a)$ if and only if $Q_{\gamma_0}(u,v) \equiv 0 \pmod{p^m}$, where $m := \max(0, a - c_p)$ and $c_p := v_p(c)$. If $m = 0$ (i.e.\ $c_p \ge a$), then $e_p(\gamma; p^a) = |\PP^1(\ZZ/p^a\ZZ)| = p^{a-1}(p+1) \le 2 p^{c_p}$. If $m \ge 1$, the reduction map $\PP^1(\ZZ/p^a\ZZ) \to \PP^1(\ZZ/p^m\ZZ)$ has constant fiber size $p^{a-m} = p^{c_p}$, and we bound the roots of $Q_{\gamma_0}(u,v) \equiv 0 \pmod{p^m}$ in $\PP^1(\ZZ/p^m\ZZ)$:
+\begin{itemize}
+\item if $p \nmid z$ (or symmetrically $p \nmid y$), every root lies in the affine chart $v = 1$ (since $p \mid v$ forces $p \mid u$) and satisfies $(zu - x)^2 \equiv x^2 + yz \pmod{p^m}$, which has at most $4 p^{\lfloor m/2 \rfloor}$ solutions in $\ZZ/p^m\ZZ$ (even at $p = 2$);
+\item if $p \mid y, z$ and $p \nmid x$: for $p$ odd, $Q_{\gamma_0} \equiv -2x uv \pmod p$ has simple roots $[1:0],[0:1]$ lifting uniquely by Hensel's lemma to $2$ roots mod $p^m$; for $p = 2$, $Q_{\gamma_0} = 2\tilde{Q}$ with $\tilde{Q}(u,v) = \frac{z}{2}u^2 - x uv - \frac{y}{2}v^2$ (odd middle coefficient $-x$), giving all $3 \le 4$ points when $m = 1$, while for $m \ge 2$ the reduction $\tilde{Q} \bmod 2$ either equals $u^2 + uv + v^2$ (no roots in $\PP^1(\FF_2)$, hence $0$ roots mod $2^{m-1}$) or splits into two distinct linear factors over $\FF_2$ (two simple roots lifting uniquely by Hensel's lemma to $2$ roots mod $2^{m-1}$), yielding at most $2$ roots mod $2^{m-1}$ and hence at most $4 \le 4\cdot 2^{\lfloor m/2 \rfloor}$ roots in $\PP^1(\ZZ/2^m\ZZ)$.
+\end{itemize}
+In every case, $e_p(\gamma; p^a) \le 4\, p^{c_p}\, p^{\lfloor a/2 \rfloor}$. Multiplying over $p^a \parallel M$ gives
+\[
+E(\gamma; M) \;\le\; 4^{\omega(M)}\Bigl(\prod_{p \mid M} p^{c_p}\Bigr) M_{\mathrm{sq}} \;\le\; 4^{\omega(M)}\, c\, M_{\mathrm{sq}}.
+\]
+Combining this with Lemma~\ref{lem:orbital} at $\varepsilon_1 := \alpha/3$ (where $(Dd_0)^{\alpha/3}\sqrt{d_0} = D^{\alpha/3}(kN)^{\alpha/3}c^{-2\alpha/3}\sqrt{kN}/c$), the factor $c$ cancels against $1/c$, the remaining $c$-power satisfies $c^{-2\alpha/3} \le 1$, and accounting jointly for $4^{\omega(M)}$ and $D^{\alpha/3}$ gives
+\[
+4^{\omega(M)} D^{\alpha/3} \;\ll_\alpha\; M^{\alpha/2} D^{\alpha/3} \;\le\; (DM)^{\alpha/2} \;=\; N^{\alpha/2}.
+\]
+Thus each pair $(k, c)$ contributes weighted count $\ll_\alpha M_{\mathrm{sq}} N^{\alpha/2}(kN)^{\alpha/3}\sqrt{kN}$, multiplied by $O(R/\sqrt{kN})$ area per class. Summing over $c^2 \mid kN$ (using $\tau(kN) \ll_\alpha (kN)^{\alpha/6}$) and over $1 \le k \le R^2/(2N)$ (noting $kN \le R^2/2$) gives
+\[
+\Area_{\HH}\bigl(\Omega(R)\bigr) \;\ll_\alpha\; M_{\mathrm{sq}} N^{\alpha/2} R \sum_{1 \le k \le R^2/(2N)} (kN)^{\alpha/2} \;\ll_\alpha\; M_{\mathrm{sq}} N^{\alpha/2}\frac{R^{3+\alpha}}{N}.
+\]
+Because $R < N^{2/3}$ in Range~2 and $\alpha = \frac{6e}{7}$, we have $N^{\alpha/2} R^\alpha < N^{\frac{\alpha}{2} + \frac{2\alpha}{3}} = N^{\frac{7\alpha}{6}} = N^e$, completing the proof uniformly for all $R \ge \sqrt{2N}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:1-3}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1-3}]
+Fix $\varepsilon > 0$. By Theorem~\ref{thm:5-12}, it suffices to prove $-\log\|f\|_{U_0^D(M),2} \le (\frac{1}{3}+\varepsilon)\log N + \frac{1}{4}\log M_{\mathrm{sq}} + \frac{1}{2}\log M$ when $M_{\mathrm{sq}} < N^{1/3}$. Set
+\[
+\eta \;:=\; \min\left\{\frac{1}{12},\; \frac{\varepsilon}{4}\right\}, \qquad \delta \;:=\; \frac{\eta}{4}, \qquad \varepsilon_{\mathrm{geom}} \;:=\; \frac{\eta}{4}, \qquad x \;:=\; N^{\frac{2}{3}+\delta}, \qquad L \;:=\; N^{\frac{2}{3}-\eta} M_{\mathrm{sq}}^{-1/2}.
+\]
+(Note that $\varepsilon_{\mathrm{geom}}$ is chosen strictly in terms of $\eta$, \emph{not} equal to the outer $\varepsilon$.) If $L < \sqrt{N}$, then $\frac{1}{2}\log M_{\mathrm{sq}} > (\frac{1}{6}-\eta)\log N$, so Theorem~\ref{thm:5-12} already gives $(\frac{5}{12}+\frac{\varepsilon}{2})\log N < (\frac{1}{3}+\varepsilon)\log N + \frac{1}{4}\log M_{\mathrm{sq}}$. Assume therefore $L \ge \sqrt{N}$.
+
+Apply Proposition~\ref{prop:cm-avg} at $(x, \delta)$ to obtain the lifted CM set $\Pcal \subset Y$ ($|\Pcal| = W > \frac{1}{2}N^{1+\delta/2}$) and the $r$-separated net $\{z_1, \dots, z_T\} \subset Y$. Partition the set of thin balls $\{m : \lambda_1(z_m)\lambda_2(z_m) < L\}$ into $O(\log N)$ dyadic shells $\mathcal{S}(L_j) := \{m : L_j/2 \le \lambda_1(z_m)\lambda_2(z_m) < L_j\}$ ($\sqrt{N} \le L_j = 2^{-j} L \le L$). Because $\|v\|_z \le e^{d_{\HH}(z, z_m)}\|v\|_{z_m}$ for every $v \in B_D^0$, every point $z \in B_Y(z_m, r/2)$ with $m \in \mathcal{S}(L_j)$ carries the commutator $\gamma_3' = [b_1, b_2] \in \OO_0^D(M)^0 \setminus \{0\}$ (with $N \mid \nrd(\gamma_3')$ by Lemma~\ref{lem:eichler}(3)) satisfying $\|\gamma_3'\|_z \le \sqrt{2} e^{r/2} L_j =: R_j$ (note $R_j \ge \sqrt{2N}$ since $L_j \ge \sqrt{N}$). Since the half-balls $B_Y(z_m, r/2)$ are pairwise disjoint of area $\asymp 1$ inside $Y \xrightarrow{d_\ell} X_0^D(M)^{\mathrm{an}}$, Lemma~\ref{lem:thin-area} at $\varepsilon_{\mathrm{geom}} = \eta/4$ gives
+\[
+|\mathcal{S}(L_j)| \;\ll\; d_\ell\,\Area_{\HH}\bigl(\Omega(R_j)\bigr) \;\ll_\eta\; (\log N)^2 M_{\mathrm{sq}}\, N^{\eta/4}\, \frac{L_j^3}{N}.
+\]
+Let $\Pcal_{\mathrm{bad}} := \Pcal \cap \bigcup_{\lambda_1(z_m)\lambda_2(z_m) < L} B_Y(z_m, r)$ and $W_{\mathrm{bad}} := |\Pcal_{\mathrm{bad}}|$. Multiplying $|\mathcal{S}(L_j)|$ by Lemma~\ref{lem:eichler}(4)'s $\mathcal{N}_m(x) \ll 1 + \frac{x}{L_j} + \frac{x^{3/2}}{N}$ and summing over the $O(\log N)$ dyadic shells yields
+\begin{align*}
+W_{\mathrm{bad}} &\ll_\eta (\log N)^3 M_{\mathrm{sq}}\, N^{\eta/4}\left(\frac{L^3}{N} + \frac{x L^2}{N} + \frac{x^{3/2} L^3}{N^2}\right) \\
+&= (\log N)^3 \Bigl(N^{1 - \frac{11}{4}\eta} M_{\mathrm{sq}}^{-1/2} + N^{1 - \frac{3}{2}\eta} + N^{1 - \frac{19}{8}\eta} M_{\mathrm{sq}}^{-1/2}\Bigr) \;\ll_\eta\; N^{1 - \eta} \;=\; o(W),
+\end{align*}
+since every term has exponent $\le 1 - \frac{3}{2}\eta$. Put $\Pcal_{\mathrm{good}} := \Pcal \setminus \Pcal_{\mathrm{bad}}$ and $W_{\mathrm{good}} := |\Pcal_{\mathrm{good}}| = (1 - O_\eta(N^{-\eta}))W$.
+
+By Proposition~\ref{prop:cm-avg}(2), every $\tilde{Q} \in \Pcal_{\mathrm{bad}}$ satisfies $\log X_{\tilde{Q}} \le 2\log\log N + O(1)$, so dropping $\Pcal_{\mathrm{bad}}$ from Proposition~\ref{prop:cm-avg}(1) adds at most $\frac{W_{\mathrm{bad}}}{W}(2\log\log N + O(1)) = o(1)$:
+\[
+-2\log\|f\|_{U_0^D(M),2} \;\le\; \log(xD) + 2\log M + \frac{W_{\mathrm{good}}}{W}\left(\frac{1}{W_{\mathrm{good}}}\sum_{\tilde{Q}\in\Pcal_{\mathrm{good}}}\log X_{\tilde{Q}}\right) + O(\log\log N).
+\]
+By Jensen's inequality on $\Pcal_{\mathrm{good}}$, the inner average is at most $\log A_{\mathrm{good}}$, where $A_{\mathrm{good}} := \frac{1}{W_{\mathrm{good}}}\sum_{\tilde{Q}\in\Pcal_{\mathrm{good}}} X_{\tilde{Q}}$. Every ball $B_Y(z_m, r)$ meeting $\Pcal_{\mathrm{good}}$ satisfies $\lambda_1(z_m)\lambda_2(z_m) \ge L$, so $\mathcal{N}_m(x) \ll 1 + \frac{x}{L} + \frac{x^{3/2}}{N} \ll N^{\eta+\delta} M_{\mathrm{sq}}^{1/2}$. By Proposition~\ref{prop:cm-avg}(3) with $\Pcal' = \Pcal_{\mathrm{good}}$ and $W_{\mathrm{good}} \ge \frac{1}{4}N^{1+\delta/2}$,
+\[
+A_{\mathrm{good}} \;\le\; B_{\mathrm{good}} \;:=\; C_0\, N^{-1 + \eta + \frac{\delta}{2}} M_{\mathrm{sq}}^{1/2}(\log N)^2.
+\]
+Since $\frac{W_{\mathrm{good}}}{W} > 0$, we bound $\frac{W_{\mathrm{good}}}{W}\log A_{\mathrm{good}} \le \frac{W_{\mathrm{good}}}{W}\log B_{\mathrm{good}}$ first; because $\frac{W_{\mathrm{good}}}{W} = 1 - O_\eta(N^{-\eta})$ and $|\log B_{\mathrm{good}}| \le \log N + O(\log\log N)$, we have $\frac{W_{\mathrm{good}}}{W}\log B_{\mathrm{good}} = \log B_{\mathrm{good}} + O_\eta(N^{-\eta}\log N) = \log B_{\mathrm{good}} + o(1)$. Substituting $\log(xD) + 2\log M = (\frac{5}{3}+\delta)\log N + \log M$ and dividing by $2$ yields
+\[
+-\log\|f\|_{U_0^D(M),2} \;\le\; \left(\frac{1}{3} + \frac{11\eta}{16}\right)\log N + \frac{1}{4}\log M_{\mathrm{sq}} + \frac{1}{2}\log M + O(\log\log N).
+\]
+Since $\frac{11\eta}{16} \le \frac{11\varepsilon}{64} < \varepsilon$, this holds for effective $N \ge N_0(\varepsilon)$.
+\end{proof}
+
+\section{Zero-Faltings Control of Frey--Hellegouarch Curves and Proof of Theorem~\ref{thm:dabc}}
+
+Let $(a, b, c) \neq (1, 1, 2)$ be coprime positive integers with $a+b=c$, and let $E = E_{a,b,c} : y^2 = x(x-a)(x+b)$ be its Frey--Hellegouarch curve of conductor $N = 2^r\prod_{j=1}^m p_j$ ($0 \le r \le 8$, $p_j > 2$ distinct) and minimal discriminant $\Delta_E = 2^s(abc)^2$, semistable away from $S = \{2\}$. For any admissible factorization $N = DM$, combining Pasten's global Ribet--Takahashi identity~\cite[(6.1) and Theorem~6.1]{Pas24a} with Frey's degree formula as in~\cite[\S16.1, (16.2)--(16.4)]{Pas24a} gives
+\begin{equation}\label{eq:rt}
+\begin{aligned}
+\log\prod_{p \mid D} v_p(\Delta_E) &\le 2\log|c_f| + 2\log\|f\|_{U_0^1(N),2} - 2\log\|f_{D,M}\|_{U_0^D(M),2} \\
+&\quad + \log\denom(\gamma_{D,M,E}) + O(\log\log N).
+\end{aligned}
+\end{equation}
+
+\begin{lemma}[Effective Zero-Faltings Image and Manin Constant Bounds]\label{lem:image-manin}
+Let $\mathcal{C}$ be the $\QQ$-isogeny class of $E = E_{a,b,c}$ ($(a,b,c) \neq (1,1,2)$), and let $A \in \mathcal{C}$.
+\begin{enumerate}
+\item For every prime $\ell$, there exist infinitely many primes $r \nmid \ell N$ such that $a_r(A) \not\equiv r + 1 \pmod{\ell^{\beta_{\mathrm{FH}}(\ell)}}$, where
+\[
+\beta_{\mathrm{FH}}(2) := 11, \qquad \beta_{\mathrm{FH}}(3) := 7, \qquad \beta_{\mathrm{FH}}(\ell) := 1 \quad (\forall\,\ell \ge 5).
+\]
+Consequently, in~\cite[Lemma~6.14]{Pas24a}, $i_p(D,M) \mid 2^{10}\cdot 3^6$ for every admissible $N = DM$ and every $p \parallel M$.
+\item The Manin constant $c_f$ of the optimal quotient $A_{1,N} \in \mathcal{C}$ satisfies $c_f \le \mathcal{M}_{\mathrm{eff}}$ for an effectively computable absolute constant $\mathcal{M}_{\mathrm{eff}} > 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $(a,b,c) \neq (1,1,2)$, some odd prime divides $abc$, so $j(E) = 2^8(a^2+ab+b^2)^3/(abc)^2 \notin \ZZ$ (as $\gcd(a^2+ab+b^2, abc) = 1$), forcing every $A \in \mathcal{C}$ to be non-CM. Because $E(\QQ)[2] \cong (\ZZ/2\ZZ)^2$, picking distinct nonzero $P_1, P_2 \in E(\QQ)[2]$ gives a rational cyclic $4$-isogeny on $E_1 := E/\langle P_1 \rangle$. If any $A \in \mathcal{C}$ admitted a rational cyclic $\ell$-isogeny for a prime $\ell \ge 5$, factoring a $\QQ$-isogeny $E_1 \to A$ into $\ell$-power and prime-to-$\ell$ parts would yield a curve in $\mathcal{C}$ with a rational cyclic $4\ell$-isogeny, contradicting Mazur~\cite{Maz78} and Kenku~\cite{Ken82} (the only multiples of $4$ among rational cyclic isogeny degrees are $4, 8, 12, 16$). Hence $\rho_{A[\ell]}$ is irreducible for every prime $\ell \ge 5$.
+
+Now treat each prime $\ell$ via the Chebotarev density theorem:
+\begin{itemize}
+\item \emph{$\ell \ge 5$:} Since $\rho_{A[\ell]}$ is irreducible and $\ell > 2$, Brauer--Nesbitt yields $\gamma \in \im(\rho_{A[\ell]})$ with $\tr\gamma \not\equiv 1 + \det\gamma \pmod\ell$, giving $\beta_{\mathrm{FH}}(\ell) = 1$.
+\item \emph{$\ell = 2$:} By Rouse--Zureick-Brown~\cite[Corollary~1.3]{RZB15}, for every non-CM $A/\QQ$, $\rho_{A,2^\infty}(G_\QQ)$ is the full inverse image of $\rho_{A,32}(G_\QQ)$, hence contains $\gamma := \bigl(\begin{smallmatrix} 1+2^{10} & 2^5 \\ 2^5 & 1 \end{smallmatrix}\bigr)$ ($\det\gamma = 1$, $\tr\gamma - (1+\det\gamma) = 2^{10} \not\equiv 0 \pmod{2^{11}}$), giving $\beta_{\mathrm{FH}}(2) = 11$.
+\item \emph{$\ell = 3$:} If $\rho_{A[3]}$ is irreducible, Brauer--Nesbitt ($\ell = 3 > 2$) immediately gives $\tr\gamma \not\equiv 1 + \det\gamma \pmod 3$, hence $\beta_{\mathrm{FH}}(3) = 1$. If $\rho_{A[3]}$ is reducible, then $A$ admits a rational $3$-isogeny (which in particular excludes the irreducible normalizer of non-split Cartan images); Rouse--Sutherland--Zureick-Brown~\cite[Corollary~1.3.1]{RSZB22} explicitly classifies all $3$-adic images of non-CM elliptic curves over $\QQ$ admitting a rational $3$-isogeny, showing that $H := \langle \rho_{A,3^\infty}(G_\QQ), -I \rangle \le \GL_2(\ZZ_3)$ has level dividing $27 = 3^3$, hence contains $\gamma := \bigl(\begin{smallmatrix} 1+3^6 & 3^3 \\ 3^3 & 1 \end{smallmatrix}\bigr)$. Therefore $\rho_{A,3^\infty}(G_\QQ)$ itself contains either $+\gamma$ or $-\gamma$: for $+\gamma$, $\det(+\gamma) = 1$ and $\tr(+\gamma) - (1+\det(+\gamma)) = 3^6 \not\equiv 0 \pmod{3^7}$; for $-\gamma$, $\det(-\gamma) = 1$ and $\tr(-\gamma) - (1+\det(-\gamma)) = -(4 + 3^6) \equiv 2 \not\equiv 0 \pmod 3$. In both cases Chebotarev gives $\beta_{\mathrm{FH}}(3) \le 7$.
+\end{itemize}
+Since $i_p(D,M) \mid (r + 1 - a_r(A_{D,M}))$ for all $r \nmid N$ (\cite[Lemma~6.14]{Pas24a}), this proves $i_p(D,M) \mid 2^{10}\cdot 3^6$.
+
+For~(2), since $E$ is semistable away from $S = \{2\}$, $v_p(c_f) = 0$ for all odd $p$ (\cite[\S10.1]{Pas24a}). For $p = 2$, $2 \le n = v_2(N) \le 8$, and auxiliary prime $\ell = 5$ in~\cite[Theorems~10.1 and~10.3]{Pas24a}, the comparison bound~\cite[Theorem~10.4]{Pas24a} depends only on the finite set of tuples $(2, n, 5)$ ($2 \le n \le 8$), and the sole appeal to Faltings's theorem occurs in~\cite[Lemma~10.5]{Pas24a} via~\cite[Lemma~6.7]{Pas24a} to bound $e$ whenever $a_r(A_{1,N}) \equiv r + 1 \pmod{2^e}$ for all $r \nmid 10N$. Substituting~(1) at $\ell = 2$ (which provides infinitely many primes $r \nmid 2N$, hence infinitely many $r \nmid 10N$) gives $e \le 10$ effectively, yielding an effectively computable absolute bound $c_f \le \mathcal{M}_{\mathrm{eff}}$.
+\end{proof}
+
+\begin{lemma}[Effective Zero-Faltings Component-Group Cokernel Bound]\label{lem:coker}
+Let $E = E_{a,b,c}$ with $(a,b,c) \neq (1,1,2)$ and conductor $N = 2^r N_{\mathrm{odd}}$ ($N_{\mathrm{odd}} > 1$).
+\begin{enumerate}
+\item For \emph{every} odd prime $\ell \ge 3$, there exists an odd prime $r_\ell \mid N_{\mathrm{odd}}$ (which may depend on $\ell$) such that $v_\ell(c_{r_\ell}(E)) = 0$.
+\item There exists an odd prime $r_2 \mid N_{\mathrm{odd}}$ such that $v_2(c_{r_2}(E)) \le 2$.
+\item Consequently, there exists an effectively computable absolute integer $\kappa_{\mathrm{FH}} \ge 1$ such that for every admissible factorization $N = DM$ with $D$ odd and either $M_{\mathrm{odd}} = 1$ or $\omega(M_{\mathrm{odd}}) \ge 2$, every prime $p \mid D$ satisfies $j_p(D,M) \mid \kappa_{\mathrm{FH}}$, and $\denom(\gamma_{D,M,E}) \mid K_{\mathrm{FH}}^{\omega(D)}$ for an explicit absolute integer $K_{\mathrm{FH}} \ge 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{remark}
+The quantifier order $\forall\,\ell,\;\exists\,r_\ell$ in~(1) is essential: for the coprime triple $271^3 + 2^3\cdot 3^5\cdot 73^3 = 919^3$, the odd component-group orders are $c_3 = 10$ and $c_{73} = c_{271} = c_{919} = 6$, so no single odd prime $r$ avoids all odd $\ell$ simultaneously, whereas for each $\ell$ a prime $r_\ell$ exists.
+\end{remark}
+
+\begin{proof}[Proof of Lemma~\ref{lem:coker}]
+(1) By~\cite[Lemma~6.12]{Pas24a} (whose proof relies solely on Wiles~\cite{Wil95}, Ribet~\cite{Rib97}, and Darmon--Merel~\cite{DM97}), for every odd prime $\ell \ge 3$ the odd part $(abc)_{\mathrm{odd}}$ is not a perfect $\ell$-th power, so some odd prime $r_\ell \mid N_{\mathrm{odd}}$ satisfies $\ell \nmid v_{r_\ell}(abc)$, hence $v_\ell(c_{r_\ell}(E)) = v_\ell(2v_{r_\ell}(abc)) = 0$.
+
+(2) Suppose for contradiction that $4 \mid v_r(abc)$ for every odd prime $r \mid N_{\mathrm{odd}}$ (equivalently $v_2(c_r(E)) \ge 3$ for all $r \mid N_{\mathrm{odd}}$). Since $a, b, c$ are pairwise coprime and exactly one is even:
+\begin{itemize}
+\item \emph{Case $c$ even:} Then $a = x^4$, $b = y^4$, $c = 2^k z^4$ ($k \ge 1$) with odd coprime positive integers $x, y, z$, giving $x^4 + y^4 = 2^k z^4$. Since $x^4 \equiv y^4 \equiv 1 \pmod{16}$, we have $x^4 + y^4 \equiv 2 \pmod{16}$, forcing $k = 1$ and $x^4 + y^4 = 2z^4$. Putting $u := (x^2+y^2)/2$ and $v := |x^2-y^2|/2$ gives integers satisfying $u^4 - v^4 = (xyz^2)^2$; by Fermat's right-triangle theorem ($u^4 - v^4 = w^2$ has no solution with $u > v > 0$), $v = 0$, forcing $x = y = 1$ and $(a,b,c) = (1,1,2)$, excluded.
+\item \emph{Case $c$ odd:} Then $a$ or $b$ is even, giving $z^4 - y^4 = 2^k x^4$ ($k \ge 1$) in odd coprime positive integers $x, y, z$ with $z > y$. Since $z^4 \equiv y^4 \equiv 1 \pmod{16}$, we have $k \ge 4$.
+  \begin{itemize}
+  \item If $k = 2m$ is \emph{even}, then $z^4 - y^4 = (2^m x^2)^2$, impossible by Fermat's right-triangle theorem.
+  \item If $k = 2m+1$ is \emph{odd} ($m \ge 2$), factor $(z^2+y^2)(z^2-y^2) = 2^{2m+1} x^4$. Since $\gcd(z^2+y^2, z^2-y^2) = 2$ and $z^2+y^2 \equiv 2 \pmod 8$, we obtain $z^2+y^2 = 2u^4$ and $(z+y)(z-y) = 2^{2m} v^4$ for odd coprime $u, v \ge 1$. Since $\gcd(z+y, z-y) = 2$, we have $\{z+y, z-y\} = \{2r^4, 2^{2m-1} s^4\}$ for odd coprime $r, s \ge 1$, whence $z = r^4 + 2^{2m-2} s^4$ and $\pm y = r^4 - 2^{2m-2} s^4$. Substituting into $z^2 + y^2 = 2u^4$ yields
+  \[
+  (r^2)^4 + \bigl(2^{m-1} s^2\bigr)^4 \;=\; u^4,
+  \]
+  contradicting Fermat's theorem that $X^4 + Y^4 = Z^4$ has no solution in positive integers.
+  \end{itemize}
+\end{itemize}
+Thus some odd prime $r_2 \mid N_{\mathrm{odd}}$ satisfies $4 \nmid v_{r_2}(abc)$, i.e.\ $v_2(c_{r_2}(E)) \le 2$.
+
+(3) \emph{Explicit effective dependency chain through the switching lemmas and $\denom(\gamma_{D,M,E})$:} Set $I_{\mathrm{FH}}(\ell) := \beta_{\mathrm{FH}}(\ell) - 1$ from Lemma~\ref{lem:image-manin}(1) ($I_{\mathrm{FH}}(2) = 10$, $I_{\mathrm{FH}}(3) = 6$, $I_{\mathrm{FH}}(\ell) = 0$ for $\ell \ge 5$), and let $H_{\mathrm{isog}}(\ell) := \lfloor \log 163 / \log \ell \rfloor$ for $\ell \le 163$ and $0$ for $\ell > 163$. By Mazur~\cite{Maz78} and Kenku~\cite{Ken82}, any two curves in $\mathcal{C}$ can be joined by a cyclic $\QQ$-isogeny of degree at most $163$, so $|v_\ell(c_q(A)) - v_\ell(c_q(B))| \le H_{\mathrm{isog}}(\ell)$ for all $A, B \in \mathcal{C}$ and all primes $q$ of multiplicative reduction (\cite[Lemma~6.8]{Pas24a}). We trace the exact $\ell$-adic exponents through~\cite[Proposition~6.13 and Lemmas~6.15--6.16]{Pas24a}:
+\begin{itemize}
+\item \emph{Switching on $D$ ($p, r \mid D$):} If $p = r$, $j_p(D,M) \mid c_p(A_{D,M})$ gives $v_\ell(j_p(D,M)) \le v_\ell(c_p(E)) + H_{\mathrm{isog}}(\ell)$. If $p \neq r$, writing $D = dpr$ and taking $v_\ell$ in the symmetry identity of~\cite[Proposition~6.13]{Pas24a},
+\[
+\frac{c_p(A_{d,prM})\,c_r(A_{D,M})}{i_p(d,prM)^2\, j_r(D,M)^2} \;=\; \frac{c_r(A_{d,prM})\,c_p(A_{D,M})}{i_r(d,prM)^2\, j_p(D,M)^2},
+\]
+yields $2|v_\ell(j_p(D,M)) - v_\ell(j_r(D,M))| \le 2 H_{\mathrm{isog}}(\ell) + 2 I_{\mathrm{FH}}(\ell)$ (using Lemma~\ref{lem:image-manin}(1) on $i_p, i_r$). Dividing by $2$ and adding $v_\ell(j_r(D,M)) \le v_\ell(c_r(E)) + H_{\mathrm{isog}}(\ell)$ gives explicitly
+\[
+v_\ell\bigl(j_p(D,M)\bigr) \;\le\; v_\ell\bigl(c_r(E)\bigr) + 2 H_{\mathrm{isog}}(\ell) + I_{\mathrm{FH}}(\ell).
+\]
+\item \emph{Switching from $M$ to $D$ ($p \mid D$, $r \mid M_{\mathrm{odd}}$, $\omega(M_{\mathrm{odd}}) \ge 2$):} Pick $q \neq p$ dividing $D$ and $t \neq r$ dividing $M_{\mathrm{odd}}$, and write $D = pqd$, $M = rtm$. Taking $v_\ell$ in the equality of~\cite[(6.4) and~(6.5)]{Pas24a} (where $c_t(A_{pqrtd,m})$ and $j_t(pqrtd, m)^2$ cancel from both sides) bounds $2|v_\ell(j_p(pqd, rtm)) - v_\ell(j_r(prd, qtm))| \le 3 H_{\mathrm{isog}}(\ell) + 4 I_{\mathrm{FH}}(\ell)$. Dividing by $2$ and adding $v_\ell(j_r(prd, qtm)) \le v_\ell(c_r(A_{prd, qtm})) \le v_\ell(c_r(E)) + H_{\mathrm{isog}}(\ell)$ yields explicitly
+\[
+v_\ell\bigl(j_p(D,M)\bigr) \;\le\; v_\ell\bigl(c_r(E)\bigr) + 3 H_{\mathrm{isog}}(\ell) + 2 I_{\mathrm{FH}}(\ell).
+\]
+\end{itemize}
+Fix any prime $\ell$ and any $p \mid D$, and choose $r_\ell \mid N_{\mathrm{odd}}$ from~(1) (if $\ell \ge 3$) or~(2) (if $\ell = 2$), so $v_\ell(c_{r_\ell}(E)) \le 2\cdot\mathbf{1}_{\ell=2}$. If $M_{\mathrm{odd}} = 1$, then $r_\ell \mid D$ automatically and the first bullet applies; if $\omega(M_{\mathrm{odd}}) \ge 2$, then the first bullet (when $r_\ell \mid D$) or the second bullet (when $r_\ell \mid M_{\mathrm{odd}}$) applies. In all cases,
+\[
+v_\ell\bigl(j_p(D,M)\bigr) \;\le\; J_{\mathrm{FH}}(\ell) \;:=\; 2\cdot\mathbf{1}_{\ell=2} + 3 H_{\mathrm{isog}}(\ell) + 2 I_{\mathrm{FH}}(\ell),
+\]
+proving $j_p(D,M) \mid \kappa_{\mathrm{FH}} := \prod_{\ell \le 163} \ell^{J_{\mathrm{FH}}(\ell)}$ effectively.
+
+Finally, to pass explicitly to $\denom(\gamma_{D,M,E})$ in~\eqref{eq:rt} for $D$ odd, write $D = p_1 r_1 \cdots p_n r_n$ ($n = \omega(D)/2$), $d_k := p_1 r_1 \cdots p_k r_k$, and $m_k := N/d_k$. Since $D$ is odd, every $p_k, r_k$ is an odd prime of multiplicative reduction for $E$ (with $p_k \parallel (p_k r_k m_k)$ and $c_{p_k}(E) = v_{p_k}(\Delta_E)$). Telescoping~\cite[(6.6)]{Pas24a} gives
+\[
+\frac{\delta_{1,N}}{\delta_{D,M}} \;=\; \prod_{k=1}^n \frac{\delta_{d_{k-1},\, p_k r_k m_k}}{\delta_{d_k,\, m_k}} \;=\; \prod_{k=1}^n \frac{u_k}{i_{p_k}(d_{k-1}, p_k r_k m_k)^2\, j_{r_k}(d_k, m_k)^2}\cdot c_{p_k}(E)\, c_{r_k}(E),
+\]
+where $v_\ell(\denom(u_k)) \le 2 H_{\mathrm{isog}}(\ell)$, since $u_k$ is the product of the two ratios $c_{p_k}(A_{d_{k-1}, p_k r_k m_k}) \cdot c_{p_k}(E)^{-1}$ and $c_{r_k}(A_{d_k, m_k}) \cdot c_{r_k}(E)^{-1}$. For every $1 \le k \le n - 1$ (when $n \ge 2$), $m_k$ is divisible by the odd pair $p_n r_n$ so $\omega((m_k)_{\mathrm{odd}}) \ge 2$; for $k = n$, $m_n = M$ satisfies $M_{\mathrm{odd}} = 1$ or $\omega(M_{\mathrm{odd}}) \ge 2$. Since every $d_k$ is odd, every factor satisfies $v_\ell(i_{p_k}) \le I_{\mathrm{FH}}(\ell)$ and $v_\ell(j_{r_k}) \le J_{\mathrm{FH}}(\ell)$, yielding
+\begin{align*}
+v_\ell\bigl(\denom(\gamma_{D,M,E})\bigr) &\le \frac{\omega(D)}{2}\bigl(2 H_{\mathrm{isog}}(\ell) + 2 I_{\mathrm{FH}}(\ell) + 2 J_{\mathrm{FH}}(\ell)\bigr) \\
+&= \omega(D)\bigl(4 H_{\mathrm{isog}}(\ell) + 3 I_{\mathrm{FH}}(\ell) + 2\cdot\mathbf{1}_{\ell=2}\bigr).
+\end{align*}
+Thus $\denom(\gamma_{D,M,E}) \mid K_{\mathrm{FH}}^{\omega(D)}$ with the explicit absolute constant
+\[
+K_{\mathrm{FH}} \;:=\; \prod_{\ell \le 163} \ell^{4 H_{\mathrm{isog}}(\ell) + 3 I_{\mathrm{FH}}(\ell) + 2\cdot\mathbf{1}_{\ell=2}},
+\]
+so $\log\denom(\gamma_{D,M,E}) \le (\log K_{\mathrm{FH}})\,\omega(D) = O(\log N / \log\log N)$ effectively.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dabc}]
+Fix $\varepsilon > 0$ and put $\nu(\varepsilon) := \lceil 7 + 16/\varepsilon \rceil$. If $\omega(abc) \le \nu(\varepsilon)$, Pasten's~\cite[Proposition~15.1]{Pas24a} (effective via Yu~\cite{Yu07}) already yields $d(abc) \le K_{\mathrm{eff},1}(\varepsilon)\, R^{1+\varepsilon}$. Assume therefore $\omega(abc) > \nu(\varepsilon)$ (in particular $(a,b,c) \neq (1,1,2)$). By Stewart--Yu~\cite{SY01} (effective, cf.~\cite[Lemma~15.2]{Pas24a}), $v_2(abc) \le K_{\mathrm{eff},2}(\varepsilon)\, R^{\varepsilon/8}$.
+
+For any admissible factorization $N = DM$ with $D$ odd and either $M_{\mathrm{odd}} = 1$ or $\omega(M_{\mathrm{odd}}) \ge 2$, we have $M_{\mathrm{sq}} = 2^{\lfloor r/2 \rfloor} \le 16$ and $v_p(\Delta_E) = 2v_p(abc)$ for every $p \mid D$. Substituting Murty's effective $2\log\|f\|_{U_0^1(N),2} \le \log N + O(\log\log N)$~\cite{Mur99}, Theorem~\ref{thm:1-3} at $\varepsilon/16$, and Lemmas~\ref{lem:image-manin}--\ref{lem:coker} into~\eqref{eq:rt} gives effectively
+\[
+\prod_{p \mid D} \bigl(2v_p(abc)\bigr) \;=\; \prod_{p \mid D} v_p(\Delta_E) \;\le\; K_{\mathrm{eff},3}(\varepsilon)\, N^{\frac{5}{3} + \frac{\varepsilon}{4}}\, M.
+\]
+Write $N = 2^r p_1 \cdots p_m$ ($m \ge \nu(\varepsilon) > 6 + 16/\varepsilon$).
+\begin{itemize}
+\item If $m$ is even, take $D = p_1\cdots p_m$ and $M = 2^r \le 256$, giving $\prod_{j=1}^m (v_{p_j}(abc)+1) \le \prod_{j=1}^m (2v_{p_j}(abc)) \le K_{\mathrm{eff},4}(\varepsilon)\, R^{\frac{5}{3}+\frac{\varepsilon}{4}}$.
+\item If $m$ is odd, take the $m$ cyclic choices $M_j = 2^r p_j p_{j+1} p_{j+2}$ ($j \bmod m$), multiply the $m$ inequalities, and take $(m-3)$-th roots:
+\[
+\prod_{j=1}^m \bigl(v_{p_j}(abc)+1\bigr) \;\le\; K_{\mathrm{eff},5}(\varepsilon)\, N^{\left(\frac{5}{3}+\frac{\varepsilon}{4}\right)\frac{m}{m-3} + \frac{3}{m-3}} \;\le\; K_{\mathrm{eff},6}(\varepsilon)\, R^{\frac{5}{3}+\frac{7\varepsilon}{8}},
+\]
+since $\frac{m}{m-3}(\frac{5}{3}+\frac{\varepsilon}{4}) + \frac{3}{m-3} = \frac{5}{3} + \frac{8}{m-3} + \frac{m}{m-3}\frac{\varepsilon}{4} < \frac{5}{3} + \frac{\varepsilon}{2} + \frac{3\varepsilon}{8}$ for $m > 6 + 16/\varepsilon$.
+\end{itemize}
+Multiplying by $v_2(abc)+1 \le K_{\mathrm{eff},2}(\varepsilon) R^{\varepsilon/8}$ proves $d(abc) \le K_{\mathrm{eff}}(\varepsilon) R^{5/3+\varepsilon}$ effectively. Replacing Theorem~\ref{thm:1-3} by Theorem~\ref{thm:5-12} in the exact same calculation gives the intermediate bound $K_{\mathrm{eff}}(\varepsilon) R^{11/6+\varepsilon}$ directly.
+\end{proof}
+
+\section{Proof of Corollary~\ref{cor:transfer}}
+
+We invoke Evertse and Gy\H{o}ry's unified linear-forms-in-logarithms theorem over $\QQ$~\cite[Theorem~4.2.1]{EG15} (synthesizing Matveev~\cite{Mat00} and Yu~\cite{Yu07}): there is an effective constant $K_1 > 1$ such that if $\Gamma \le \QQ^\times$ is generated modulo $\{\pm 1\}$ by $\xi_1, \dots, \xi_m$ ($m \ge 1$) and $\xi \in \Gamma \setminus \{1\}$, then
+\begin{align*}
+-\log|1-\xi| &< K_1^m \log\max\{e, h(\xi)\}\prod_{j=1}^m \max\{1, h(\xi_j)\}, \\
+v_p(1-\xi)\log p &< K_1^m \frac{p}{\log p}\log\max\{e, p\, h(\xi)\}\prod_{j=1}^m \max\{1, h(\xi_j)\} \qquad (\forall\text{ prime } p),
+\end{align*}
+together with Stewart--Tijdeman's effective bound $\log c \le R^{15}$~\cite{ST86}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:transfer}]
+Fix $\varepsilon > 0$ and put $\varepsilon' := \min\{\theta, \varepsilon\sqrt{2\theta}/8\}$ so $\theta' := \theta + \varepsilon'$ satisfies $\sqrt{2\theta'} \le \sqrt{2\theta} + \varepsilon/8$. Put $L := \log R$, $\beta := \sqrt{\theta'/2}$, and $B := \exp(\beta\sqrt{L\log L})$.
+
+For any coprime triple $1 \le a < b < c$ with $a+b=c$, set $\xi := b/c$ for part~(1) (so $-\log|1-\xi| = \log(c/a) \ge \eta\log c$); for part~(2) with any prime $p \mid abc$, set $\xi := c/b$ if $p \mid a$, $\xi := c/a$ if $p \mid b$, or $\xi := -b/a$ if $p \mid c$ (so $v_p(1-\xi) = v_p(abc)$). In every case, $h(\xi) \le \log c$ (with $h(c/b) = h(c/a) = h(b/c) = \log c$ and $h(-b/a) = \log b < \log c$), and $\xi = \pm\prod_{q\in Q} q^{e_q}$ with $Q \subseteq \{q : q \mid R\}$ and $1 \le |e_q| = v_q(abc)$.
+
+Split $Q = I \sqcup J$ into $I := \{q \in Q : |e_q| > B\}$ ($r := |I|$) and $J := Q \setminus I$. Since $B^r < \prod_{q \in I}(v_q(abc)+1) \le d(abc) \le K_{\varepsilon'} R^{\theta'}$, we obtain $r \le (\theta' L + \log K_{\varepsilon'})/(\beta\sqrt{L\log L}) =: M(L)$. Forming the single low-exponent generator $\xi_0 := \prod_{q \in J} q^{e_q}$ (omitted if $J = \emptyset$) gives $h(\xi_0) \le B L$. Since $\sum_{q\in I}\max\{1,\log q\} \le L + 1$, AM--GM and monotonicity of $t \mapsto t\log(K_1(L+1)/t)$ on $(0, K_1(L+1)/e]$ yield
+\[
+K_1^{r+1}\prod_{q \in I}\max\{1,\log q\} \;\le\; K_1\left(\frac{K_1(L+1)}{M(L)}\right)^{M(L)} \;=\; \exp\Bigl(\Bigl(\frac{\theta'}{2\beta} + o(1)\Bigr)\sqrt{L\log L}\Bigr).
+\]
+Multiplying by $\max\{1, h(\xi_0)\} \le B L$ and $\log\max\{e, p\, h(\xi)\} \le \log\max\{e, R\log c\} \le 16 L + O(1)$ (by~\cite{ST86}), and noting $\beta + \frac{\theta'}{2\beta} = \sqrt{2\theta'} \le \sqrt{2\theta} + \frac{\varepsilon}{8}$, gives for $R \ge R_1(\varepsilon)$ (effective whenever $K_{\varepsilon'}$ is effective):
+\begin{itemize}
+\item if $a \le c^{1-\eta}$, $\log c \le \eta^{-1}\exp((\sqrt{2\theta}+\varepsilon/2)\sqrt{L\log L})$, proving~(1);
+\item for every prime $p \mid abc$, $v_p(abc)\log p \le \frac{p}{\log p}\exp((\sqrt{2\theta}+\varepsilon/2)\sqrt{L\log L})$.
+\end{itemize}
+For~(2), let $q = \min\{\Pcal(a), \Pcal(b), \Pcal(c)\}$. If $a < c^{1/2}$, part~(1) at $\eta = 1/2$ gives $\log c \le 2\exp((\sqrt{2\theta}+\varepsilon/2)\sqrt{L\log L})$. If $a \ge c^{1/2}$, the side $s \in \{a, b, c\}$ attaining $\Pcal(s) = q$ satisfies $s \ge a \ge c^{1/2}$, so summing the $p$-adic bound over all $p \mid s$ (at most $\omega(R) \le 2L/\log L$ terms, each with $\frac{p}{\log p} \le 3\frac{q}{\log q}$ for $q \ge 2$) yields
+\[
+\frac{1}{2}\log c \;\le\; \sum_{p \mid s} v_p(abc)\log p \;\le\; 3\,\omega(R)\,\frac{q}{\log q}\exp\Bigl(\bigl(\sqrt{2\theta}+\tfrac{\varepsilon}{2}\bigr)\sqrt{L\log L}\Bigr).
+\]
+Absorbing $6\omega(R)$ into $\frac{\varepsilon}{2}\sqrt{L\log L}$ for $R \ge R_0(\varepsilon)$ and taking the minimum with Stewart--Yu~\cite{SY01} completes the proof.
+\end{proof}
+
+\section{Algebraic Helper Supplements and AI Provenance}
+
+Two lightweight helper supplements accompany this draft:
+\begin{enumerate}
+\item \textbf{Lean~4.36.0 algebraic helpers} (\texttt{lean/AlgebraicHelpers.lean}): 7 standalone kernel-verified identities (zero dependencies, zero warnings, zero \texttt{sorry}) checking the $3$D Frobenius commutator cross-product identity, Eichler-order commutator divisibility $p^a \mid \det([b_1, b_2])$, the dual-sign matrix witnesses $\pm\gamma$ in Lemma~\ref{lem:image-manin}, and the mod-$16$/mod-$8$/quartic-reduction identities in Lemma~\ref{lem:coker}. \emph{Scope caveat:} these are algebraic helper lemmas only; they do not formalize the analytic, hyperbolic-geometric, or Shimura-curve arguments of Sections~2--5.
+\item \textbf{Computational helper suite} (\texttt{verify/verify\_helpers.py}): pure-stdlib Python checks covering $28$ numerical elliptic/hyperbolic Frobenius norm checks computed directly from $2\times 2$ matrices, $109{,}375$ exact integer matrix commutator checks $p^a \mid \det(b_1 b_2 - b_2 b_1)$, right-coset invariance vs.\ left-coset failure with full finite-set quotient enumeration between $\SL_2(\ZZ/p^a\ZZ)/\Gamma_0(p^a)$ and $\PP^1(\ZZ/p^a\ZZ)$, all $497{,}204$ exhaustive primitive local Eichler root counts $e_p(\gamma; p^a) \le 4 p^{c_p} p^{\lfloor a/2 \rfloor}$ across the listed prime powers (including full modulo-$25$ coverage and the $p=2$ zero-root case $u^2+uv+v^2$), representative rational parameter/exponent checks for Lemma~\ref{lem:montgomery}, Lemma~\ref{lem:thin-area} (joint bound $4^{\omega(M)}D^{\alpha/3} \ll_\alpha N^{\alpha/2}$ and $\alpha = 6e/7$), Theorems~\ref{thm:5-12}--\ref{thm:dabc} ($\varepsilon_{\mathrm{geom}} = \eta/4$), and explicit $K_{\mathrm{FH}}$ arithmetic, direct Tate Weierstrass discriminant and $p$-adic valuation checks for the odd-$D$ family $(3,32t,32t+3)$ and the Elkies--Goel triple ($271^3 + 2^3\cdot 3^5\cdot 73^3 = 919^3$), plus direct matrix checks for $\pm\gamma$ and algebraic $\beta^*$-optimality.
+\item \textbf{AI provenance \& correspondence:} Akram Younso (\href{mailto:AkramYounso@protonmail.com}{\texttt{AkramYounso@protonmail.com}}) led project direction, problem selection, and adversarial-review orchestration. Substantive mathematical contributions---including the complete-orbit CM averaging architecture, the trace-zero Eichler commutator and lattice-count mechanism, the uniform thin-locus orbital lifting and log-trimmed Jensen excision, the zero-Faltings $\ell \in \{2,3\}$ and quartic Fermat descent arguments, and the $\sqrt{2\theta}$ threshold optimization---as well as manuscript drafting and Lean/Python helper code were developed collaboratively using frontier AI models (Gemini models via Google Antigravity), with multiple rounds of independent adversarial mathematical and code auditing by frontier models from OpenAI prior to release. \emph{Status caveat:} the analytic and Shimura-curve proofs in Sections~2--5 are presented as a candidate research manuscript awaiting independent human refereeing; only the seven algebraic helper identities in \texttt{lean/\allowbreak AlgebraicHelpers.lean} are formally kernel-checked.
+\end{enumerate}
+
+\begin{thebibliography}{RSZB22}
+
+\bibitem[DM97]{DM97}
+H.~Darmon and L.~Merel, \emph{Winding quotients and some variants of Fermat's Last Theorem}, J. Reine Angew. Math. \textbf{490} (1997), 81--100.
+
+\bibitem[EG15]{EG15}
+J.-H.~Evertse and K.~Gy\H{o}ry, \emph{Unit Equations in Diophantine Number Theory}, Cambridge Stud. Adv. Math., vol.~146, Cambridge Univ. Press, 2015.
+
+\bibitem[Eic56]{Eic56}
+M.~Eichler, \emph{Zur Zahlentheorie der Quaternionen-Algebren}, J. Reine Angew. Math. \textbf{195} (1956), 127--151.
+
+\bibitem[Ken82]{Ken82}
+M.~A.~Kenku, \emph{On the number of $\mathbb{Q}$-isomorphism classes of elliptic curves in each $\mathbb{Q}$-isogeny class}, J. Number Theory \textbf{15} (1982), 199--202.
+
+\bibitem[Lam15]{Lam15}
+Y.~Lamzouri, \emph{The distribution of Euler--Kronecker constants of quadratic fields}, J. Math. Anal. Appl. \textbf{432} (2015), no.~2, 632--653.
+
+\bibitem[Mat00]{Mat00}
+E.~M.~Matveev, \emph{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II}, Izv. Math. \textbf{64} (2000), no.~6, 1217--1269.
+
+\bibitem[Maz78]{Maz78}
+B.~Mazur, \emph{Rational isogenies of prime degree}, Invent. Math. \textbf{44} (1978), 129--162.
+
+\bibitem[Mon71]{Mon71}
+H.~L.~Montgomery, \emph{Topics in Multiplicative Number Theory}, Lecture Notes in Math., vol.~227, Springer-Verlag, 1971.
+
+\bibitem[Mur99]{Mur99}
+M.~R.~Murty, \emph{Bounds for congruence primes}, in \emph{Automorphic Forms, Automorphic Representations, and Arithmetic}, Proc. Sympos. Pure Math., vol.~66, Part~1, AMS, 1999, pp.~177--192.
+
+\bibitem[Pas24a]{Pas24a}
+H.~Pasten, \emph{Shimura curves and the $abc$ conjecture}, J. Number Theory \textbf{254} (2024), 214--335.
+
+\bibitem[Pas24b]{Pas24b}
+H.~Pasten, \emph{The largest prime factor of $n^2+1$ and improvements on subexponential $ABC$}, Invent. Math. \textbf{236} (2024), 373--385.
+
+\bibitem[Rib97]{Rib97}
+K.~A.~Ribet, \emph{On the equation $a^p + 2^\alpha b^p + c^p = 0$}, Acta Arith. \textbf{79} (1997), 7--16.
+
+\bibitem[RSZB22]{RSZB22}
+J.~Rouse, A.~V.~Sutherland, and D.~Zureick-Brown (with an appendix by J.~Voight), \emph{$\ell$-adic images of Galois for elliptic curves over $\mathbb{Q}$}, Forum Math. Sigma \textbf{10} (2022), Paper No.~e62.
+
+\bibitem[RZB15]{RZB15}
+J.~Rouse and D.~Zureick-Brown, \emph{Elliptic curves over $\mathbb{Q}$ and $2$-adic images of Galois}, Res. Number Theory \textbf{1} (2015), Paper No.~12.
+
+\bibitem[ST86]{ST86}
+C.~L.~Stewart and R.~Tijdeman, \emph{On the Oesterl\'e--Masser conjecture}, Monatsh. Math. \textbf{102} (1986), 251--257.
+
+\bibitem[SY01]{SY01}
+C.~L.~Stewart and K.~Yu, \emph{On the $abc$ conjecture, II}, Duke Math. J. \textbf{108} (2001), no.~1, 169--181.
+
+\bibitem[Tat51]{Tat51}
+T.~Tatuzawa, \emph{On a theorem of Siegel}, Japan. J. Math. \textbf{21} (1951), 163--178.
+
+\bibitem[vdW56]{vdW56}
+B.~L.~van der Waerden, \emph{Die Reduktionstheorie der positiven quadratischen Formen}, Acta Math. \textbf{96} (1956), 265--309.
+
+\bibitem[Vig80]{Vig80}
+M.-F.~Vign\'eras, \emph{Arithm\'etique des alg\`ebres de quaternions}, Lecture Notes in Math., vol.~800, Springer-Verlag, 1980.
+
+\bibitem[Wil95]{Wil95}
+A.~Wiles, \emph{Modular elliptic curves and Fermat's Last Theorem}, Ann. of Math. (2) \textbf{141} (1995), 443--551.
+
+\bibitem[Yu07]{Yu07}
+K.~Yu, \emph{$p$-adic logarithmic forms and group varieties III}, Forum Math. \textbf{19} (2007), no.~2, 187--280.
+
+\end{thebibliography}
+
+\end{document}
